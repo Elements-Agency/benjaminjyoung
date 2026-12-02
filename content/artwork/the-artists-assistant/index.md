@@ -11,7 +11,7 @@ aliases: [/the-artists-assistant, /artwork/artists-assistant]
 images: ['painting.jpg']
 
 featured: true
-order: 18
+order: 13
 ratio: portrait
 power: 1198
 favorite: true

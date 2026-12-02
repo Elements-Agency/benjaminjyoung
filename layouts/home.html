@@ -207,7 +207,7 @@
 
                         <div class="gallery style1 small onscroll-fade-in">
                             {{ range $i,$p := (sort $section "Params.order" "asc") }}
-                                {{ if lt $i 12 }}
+                                {{ if lt $i 16 }}
                                     {{ $thumbnail := .Resources.GetMatch "painting.jpg" }}
 									{{ $thumbnail := $thumbnail.Fill (printf "420x350 %s" (default "Center" .Params.fillPosition)) }}
                                     {{ $thumbnail := $thumbnail.Resize "420x webp q90" }}

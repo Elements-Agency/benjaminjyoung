@@ -13,7 +13,7 @@ images: ['painting.jpg']
 featured: true
 ratio: landscape
 power: 163
-order: 13
+order: 14
 
 supplies:
   - medium: Artist Loft Watercolor Paint

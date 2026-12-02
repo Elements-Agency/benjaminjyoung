@@ -14,7 +14,8 @@ videos: [https://www.instagram.com/p/C3pK2JvOevm/, https://youtube.com/shorts/TS
 featured: true
 ratio: landscape
 power: 173
-order: 20
+order: 13
+favorite: true
 
 supplies:
   - medium: Marie's Watercolor Paint

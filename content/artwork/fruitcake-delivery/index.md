@@ -9,7 +9,7 @@ aliases: [/fruitcake-delivery, /artwork/rachels-house, /arwtwork/fruitcake-deliv
 images: ['painting.jpg']
 
 featured: true
-order: 54
+order: 13
 ratio: landscape
 power: 1116
 favorite: true
