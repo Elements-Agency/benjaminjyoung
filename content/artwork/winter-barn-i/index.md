@@ -35,6 +35,8 @@ products:
       name: Original
     - shopify_id: 10328487985284
       name: Print
+
+buyer: Molly Lehman (Navarre, OH)
 ---
 
 A quiet winter morning unfolds in this original watercolor, where a solitary barn rests beneath a pale sky and fresh snow softens the land. The scene feels unhurried and still, as if the world has paused for a moment of breath. Cool blue shadows drift across the snow while the weathered barn stands steady, carrying traces of warmth and history against the cold.

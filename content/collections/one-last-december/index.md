@@ -23,7 +23,7 @@ paintings:
     - name: Dying In A Snowfall
       image: dying-in-a-snowfall.jpg
       story: /story/dying-in-a-snowfall/
-      sold: false
+      sold: true
       original: https://shop.benjaminjyoung.com/products/dying-in-a-snowfall-original-watercolor-painting
       reproductions: true
       reproduction: https://shop.benjaminjyoung.com/products/dying-in-a-snowfall-giclee-reproduction

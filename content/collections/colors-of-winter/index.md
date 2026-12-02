@@ -11,14 +11,14 @@ list: true
 paintings:
     - name: Winter Barn I
       image: winter-barn-i.jpg
-      sold: false
+      sold: true
       original: https://shop.benjaminjyoung.com/products/winter-barn-original-watercolor-painting
       reproductions: true
       reproduction: https://shop.benjaminjyoung.com/products/winter-barn-giclee-reproduction
       link: /artwork/winter-barn-i/
     - name: Winter Birch I
       image: winter-birch-i.jpg
-      sold: false
+      sold: true
       original: https://shop.benjaminjyoung.com/products/winter-birch-original-watercolor-painting
       reproductions: true
       reproduction: https://shop.benjaminjyoung.com/products/winter-birch-giclee-reproduction

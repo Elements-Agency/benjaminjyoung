@@ -12,7 +12,7 @@ paintings:
     - name: Corporate Contempt
       image: corporate-contempt.jpg
       story: /story/corporate-contempt/
-      sold: false
+      sold: true
       original: https://shop.benjaminjyoung.com/products/corporate-contempt-original-watercolor-painting
       reproductions: true
       reproduction: https://shop.benjaminjyoung.com/products/corporate-contempt-giclee-reproduction
@@ -23,14 +23,14 @@ paintings:
     - name: Fruitcake Delivery
       image: fruitcake-delivery.jpg
       story: /story/fruitcake-delivery/
-      sold: false
+      sold: true
       original: https://shop.benjaminjyoung.com/products/fruitcake-delivery-original-watercolor-painting
       reproductions: true
       reproduction: https://shop.benjaminjyoung.com/products/fruitcake-delivery-giclee-reproduction
     - name: Circus Act
       image: circus-act.jpg
       story: /story/circus-act/
-      sold: false
+      sold: true
       original: https://shop.benjaminjyoung.com/products/circus-act-original-watercolor-painting
       reproductions: true
       reproduction: https://shop.benjaminjyoung.com/products/circus-act-giclee-reproduction

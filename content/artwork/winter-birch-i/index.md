@@ -35,6 +35,8 @@ products:
       name: Original
     - shopify_id: 10328488509572
       name: Print
+
+buyer: John Holt (Tazewell, VA)
 ---
 
 This 7x5-inch original watercolor captures the serene, hushed atmosphere of a mid-winter morning. Focused on the striking contrast between the dark, textured bark of twin birch trees and the soft, expansive white of a fresh snowfall, this piece invites the viewer into a moment of absolute stillness.

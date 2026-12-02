@@ -11,7 +11,7 @@ paintings:
     - name: Corporate Contempt
       image: corporate-contempt.jpg
       story: /story/corporate-contempt/
-      sold: false
+      sold: true
       original: /shop/#!/p/734463473
       reproductions: true
       reproduction: /shop/#!/p/734463429
@@ -25,7 +25,7 @@ paintings:
     - name: Dying In A Snowfall
       image: dying-in-a-snowfall.jpg
       story: /story/dying-in-a-snowfall/
-      sold: false
+      sold: true
       original: /shop/#!/p/734463471
       reproductions: true
       reproduction: /shop/#!/p/734461906

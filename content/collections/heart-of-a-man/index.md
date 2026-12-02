@@ -12,7 +12,7 @@ paintings:
     - name: Final Embrace
       image: final-embrace.jpg
       story: /story/final-embrace/
-      sold: false
+      sold: true
       original: /shop/#!/p/716381943
       reproductions: true
       reproduction: /shop/#!/p/716135890
@@ -26,7 +26,7 @@ paintings:
     - name: Avalanche Lilies
       image: avalanche-lilies.jpg
       story: /story/avalanche-lilies/
-      sold: false
+      sold: true
       original: /shop/#!/p/718508603
       reproductions: true
       reproduction: /shop/#!/p/718515517

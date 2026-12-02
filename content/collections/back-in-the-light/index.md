@@ -34,21 +34,21 @@ paintings:
     - name: Howard's Hills
       image: howards-hills.jpg
       story: /story/howards-hills/
-      sold: false
+      sold: true
       original: https://shop.benjaminjyoung.com/products/howards-hills-original-watercolor-painting
       reproductions: true
       reproduction: https://shop.benjaminjyoung.com/products/howards-hills-giclee-reproduction
     - name: Avalanche Lilies
       image: avalanche-lilies.jpg
       story: /story/avalanche-lilies/
-      sold: false
+      sold: true
       original: https://shop.benjaminjyoung.com/products/avalanche-lilies-original-watercolor-painting
       reproductions: true
       reproduction: https://shop.benjaminjyoung.com/products/avalanche-lilies-giclee-reproduction
     - name: Mistakes
       image: mistakes.jpg
       story: /story/mistakes/
-      sold: false
+      sold: true
       original: https://shop.benjaminjyoung.com/products/mistakes-original-watercolor-painting
       reproductions: true
       reproduction: https://shop.benjaminjyoung.com/products/mistakes-giclee-reproduction

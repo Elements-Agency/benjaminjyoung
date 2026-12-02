@@ -14,6 +14,7 @@ size: 12x16in (31x41cm)
 landscape: true
 power: 100
 order: 99
+landscape: true
 
 categories: [realism, landscape, painting]
 mediums: [watercolor]
@@ -25,6 +26,8 @@ tags: [spring, landscape, outdoors, delaware, ocean, bay, boat, fishing, sea]
 products:
     - shopify_id: 15460286726276
       name: Original
+
+buyer: Jay Spencer (Canton, OH)
 ---
 
 A quiet study of coastal light and shifting weather along the Delaware coast. *Fishing Bay* captures the stillness of moored vessels resting on glassy, reflective waters beneath a heavy, atmospheric sky. 
