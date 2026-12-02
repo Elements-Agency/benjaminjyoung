@@ -12,7 +12,7 @@ images: ['painting.jpg']
 
 ratio: landscape
 
-featured: false
+featured: true
 order: 21
 
 supplies:

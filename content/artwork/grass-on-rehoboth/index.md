@@ -14,7 +14,7 @@ videos: []
 ratio: portrait
 size: 20x14in (51x34cm)
 
-landscape: false
+landscape: true
 power: 100
 order: 99
 
@@ -24,6 +24,8 @@ materials: [cotton paper]
 colors: [blue, tan]
 collections: [landscapes]
 tags: [winter, landscape, outdoors, cold, morning, beach, grass, shadows, rehoboth, delaware]
+
+buyer: Dianne Holleger (Canton, OH)
 ---
 
 Captured during a quiet winter trip to the Delaware coast, **Grass on Rehoboth** explores the stark, sun-bleached beauty of the shoreline during the off-season. Stripped of the summer crowds, the coastal landscape reveals its underlying structure—wind-scoured dunes, dormant beach grass, and the crisp, low-angled light of a winter afternoon.

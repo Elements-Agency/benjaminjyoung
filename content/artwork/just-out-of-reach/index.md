@@ -10,8 +10,9 @@ images: ['painting.jpg']
 
 ratio: landscape
 
-featured: false
+featured: true
 order: 22
+power: 10
 
 supplies:
   - medium: M. Graha Watercolor Paint

@@ -207,7 +207,7 @@
 
                         <div class="gallery style1 small onscroll-fade-in">
                             {{ range $i,$p := (sort $section "Params.order" "asc") }}
-                                {{ if lt $i 8 }}
+                                {{ if lt $i 12 }}
                                     {{ $thumbnail := .Resources.GetMatch "painting.jpg" }}
 									{{ $thumbnail := $thumbnail.Fill (printf "420x350 %s" (default "Center" .Params.fillPosition)) }}
                                     {{ $thumbnail := $thumbnail.Resize "420x webp q90" }}
@@ -280,7 +280,7 @@
 						</div>
 					</section>
 
-					<!-- <section class="wrapper style1 align-center" role="region">
+					<section class="wrapper style1 align-center" role="region">
                         <div id="landscapes" class="inner">
 						    <h2 class="strong">The Quiet Expanse</h2>
 							<p class="align-justify">
@@ -332,7 +332,7 @@
 							</ul>
 						</div>
 
-					</section>-->
+					</section>
 
 
 					<section id="lead-signup" class="spotlight style1 orient-right content-align-justify image-position-center onscroll-image-fade-in" role="region">
