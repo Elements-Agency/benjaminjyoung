@@ -57,13 +57,17 @@ timeout = '600'
     url = 'https://shop.benjaminjyoung.com/'
     weight = 40
 [[menus.main]]
+    name = 'Commissions'
+    url = '/commission'
+    weight = 50
+[[menus.main]]
     name = 'About Artist'
     pageRef = '/about/'
-    weight = 50
+    weight = 60
 [[menus.main]]
     name = 'Contact Artist'
     pageRef = '/contact/'
-    weight = 60
+    weight = 70
 
 [[menus.inside]]
     name = 'Home'
