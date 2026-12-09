@@ -22,7 +22,7 @@ All prices listed below are for **unframed original watercolor paintings** on ar
 | **18" × 24"** | $2,400 | $240 | $960 | $1,200 |
 | **22" × 30"** | $3,200 | $320 | $1,280 | $1,600 |
 | **29.5" × 41"** | $4,000 | $400 | $1,600 | $2,000 |
-| **44.5" × 60"** | $5,000 | $500 | $2,000 | $2,500 |
+| **44.5" × 60"** | $6,000 | $600 | $2,400 | $3,000 |
 | **51" × 70"** | $10,000 | $1,000 | $4,000 | $5,000 |
 
 *Note: Custom sizes outside of these standard paper dimensions may be available upon request and will be quoted based on the closest larger tier.*
