@@ -179,6 +179,14 @@
                 <script>
                     function fireViewProducts() {
                         fbq('trackCustom', 'ViewProducts');
+                        gtag('event', 'view_product', {
+                            'event_category': 'ecommerce',
+                            'event_label': '{{ .Title }}',
+                            'value': 1
+                        });
+                        oaiq('track', 'ViewProducts');
+                        rdt('track', 'ViewProducts');
+                        uetq('track', 'ViewProducts');
                     }
 
                     function isInViewport(element) {
@@ -342,6 +350,14 @@
                                                         value: product.selectedVariant.price.amount,
                                                         currency: product.selectedVariant.price.currencyCode
                                                     });
+                                                    oaiq('track', 'AddToCart');
+                                                    rdt('track', 'AddToCart');
+                                                    uetq('track', 'AddToCart');
+                                                    gtag('event', 'add_to_cart', {
+                                                        'event_category': 'ecommerce',
+                                                        'event_label': '{{ .Title }}',
+                                                        'value': product.selectedVariant.price.amount
+                                                    });
                                                     trackLikely();
                                                 }
                                             } catch (e) {
@@ -356,6 +372,14 @@
                                                         content_type: 'product',
                                                         value: product.selectedVariant.price.amount,
                                                         currency: product.selectedVariant.price.currencyCode
+                                                    });
+                                                    oaiq('track', 'InitiateCheckout');
+                                                    rdt('track', 'InitiateCheckout');
+                                                    uetq('track', 'InitiateCheckout');
+                                                    gtag('event', 'begin_checkout', {
+                                                        'event_category': 'ecommerce',
+                                                        'event_label': '{{ .Title }}',
+                                                        'value': product.selectedVariant.price.amount
                                                     });
                                                     trackLikely();
                                                 }
@@ -678,6 +702,8 @@
 
             fbq('trackCustom', 'Interested');
             gtag('event', 'interested', {});
+            oaiq('track', 'Interested');
+            rdt('track', 'Interested');
             window.uetq = window.uetq || [];
             window.uetq.push('event', 'interested', {});
             
@@ -693,6 +719,8 @@
 
             fbq('trackCustom', 'Potential');
             gtag('event', 'potential', {});
+            oaiq('track', 'Potential');
+            rdt('track', 'Potential');
             window.uetq = window.uetq || [];
             window.uetq.push('event', 'potential', {});
 
@@ -708,6 +736,10 @@
             
             fbq('trackCustom', 'ViewSignup');
             gtag('event', 'view_signup', {});
+            oaiq('track', 'ViewSignup');
+            rdt('track', 'ViewSignup');
+            window.uetq = window.uetq || [];
+            window.uetq.push('event', 'view_signup', {});
             
             trackPotential();
         }
@@ -721,6 +753,8 @@
 
             fbq('trackCustom', 'Likely');
             gtag('event', 'likely', {});
+            oaiq('track', 'Likely');
+            rdt('track', 'Likely');
             window.uetq = window.uetq || [];
             window.uetq.push('event', 'likely', {});
 
@@ -735,6 +769,10 @@
                 content_name: '{{- .Title -}}',
             });
             gtag('event', 'view_painting', {});
+            oaiq('track', 'ViewPainting');
+            rdt('track', 'ViewPainting');
+            window.uetq = window.uetq || [];
+            window.uetq.push('event', 'view_painting', {});
         });
 
         if (!localStorage.paintingsViewed) {
