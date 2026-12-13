@@ -44,6 +44,17 @@
     </script>
     <style>
         /* Custom subtle museum aesthetics */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 5rem;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
         body {
             background-color: #FAF9F6;
             color: #1C1B1A;
@@ -197,6 +208,20 @@
                     </p>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- Scrollable gallery linking each painting to its chapter -->
+    <section aria-labelledby="painting-gallery-heading" class="py-12 sm:py-16 px-5 sm:px-8 lg:px-12 border-b border-gallery-border">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
+                <div>
+                    <p class="text-[11px] tracking-widestEditorial uppercase text-gallery-ochre font-medium mb-2">The Complete Series</p>
+                    <h2 id="painting-gallery-heading" class="font-serif text-2xl sm:text-3xl text-gallery-ink">Browse the Ten Chapters</h2>
+                </div>
+                <p class="text-xs text-gallery-muted">Scroll to explore each painting</p>
+            </div>
+            <div id="painting-gallery" class="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4" aria-label="Scrollable gallery of all ten paintings"></div>
         </div>
     </section>
 
@@ -713,6 +738,72 @@
             }
         ];
 
+        // Render a horizontally scrolling image gallery; every image opens its chapter.
+        function renderPaintingGallery() {
+            const gallery = document.getElementById('painting-gallery');
+            if (!gallery) return;
+
+            gallery.innerHTML = artworks.map((art, idx) => `
+                <a href="#artwork-${idx}" class="group block flex-none w-64 sm:w-72 snap-start" aria-label="View ${art.chapter}: ${art.title} within this page">
+                    <div class="aspect-[4/3] overflow-hidden rounded border border-gallery-border bg-gallery-surface">
+                        <img src="${art.image}" alt="${art.title}" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    </div>
+                    <p class="mt-3 text-[10px] tracking-[0.16em] uppercase text-gallery-ochre">${art.chapter}</p>
+                    <h3 class="font-serif text-xl text-gallery-ink group-hover:text-gallery-ochre transition-colors">${art.numeral}. ${art.title}</h3>
+                </a>
+            `).join('');
+
+            // Automatically advance the gallery while respecting interaction and accessibility.
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                let autoScrollTimer;
+                let scrollAnimationFrame;
+
+                const stopAutoScroll = () => {
+                    clearInterval(autoScrollTimer);
+                    cancelAnimationFrame(scrollAnimationFrame);
+                };
+                const startAutoScroll = () => {
+                    stopAutoScroll();
+                    autoScrollTimer = setInterval(() => {
+                        if (document.hidden) return;
+
+                        const card = gallery.querySelector('a');
+                        if (!card) return;
+
+                        const step = card.getBoundingClientRect().width + 16;
+                        const atEnd = gallery.scrollLeft >= gallery.scrollWidth - gallery.clientWidth - 8;
+                        const start = gallery.scrollLeft;
+                        const target = atEnd ? 0 : start + step;
+                        const distance = Math.abs(target - start);
+                        const duration = Math.min(5000, Math.max(2200, 2200 * distance / step));
+                        const startedAt = performance.now();
+
+                        const animateScroll = (now) => {
+                            const progress = Math.min((now - startedAt) / duration, 1);
+                            const eased = 0.5 - Math.cos(Math.PI * progress) / 2;
+                            gallery.scrollLeft = start + (target - start) * eased;
+                            if (progress < 1) scrollAnimationFrame = requestAnimationFrame(animateScroll);
+                        };
+
+                        scrollAnimationFrame = requestAnimationFrame(animateScroll);
+                    }, 7000);
+                };
+
+                gallery.addEventListener('mouseenter', stopAutoScroll);
+                gallery.addEventListener('mouseleave', startAutoScroll);
+                gallery.addEventListener('touchstart', stopAutoScroll, { passive: true });
+                gallery.addEventListener('touchend', startAutoScroll, { passive: true });
+                gallery.addEventListener('focusin', stopAutoScroll);
+                gallery.addEventListener('focusout', startAutoScroll);
+                document.addEventListener('visibilitychange', () => {
+                    if (document.hidden) stopAutoScroll();
+                    else startAutoScroll();
+                });
+
+                startAutoScroll();
+            }
+        }
+
         // Generate bespoke tonal Zorn-palette museum plate artwork SVG for each painting
         function createMuseumPlateSVG(art, index) {
             const [c1, c2, c3] = art.palette;
@@ -774,7 +865,7 @@
                 const safeTitle = art.title.replace(/'/g, "\\'");
 
                 return `
-                    <article class="artwork-card flex flex-col ${orderClasses} gap-10 lg:gap-16 items-center">
+                    <article id="artwork-${idx}" class="artwork-card flex flex-col ${orderClasses} gap-10 lg:gap-16 items-center">
                         <!-- Museum Mat & Plate Frame -->
                         <div class="w-full lg:w-7/12">
                             <a href="${art.url}" target="_blank" rel="noopener noreferrer" class="block group">
@@ -922,7 +1013,10 @@
         });
 
         // Initialize exhibition plates on DOM load
-        document.addEventListener('DOMContentLoaded', renderExhibitionPlates);
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPaintingGallery();
+            renderExhibitionPlates();
+        });
     </script>
 </body>
 </html>
