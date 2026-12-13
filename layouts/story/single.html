@@ -189,7 +189,7 @@
                             "view_products",
                             { type: "contents" }
                         );
-                        rdt('track', 'ViewProducts');
+                        rdt('track', 'ViewContent');
                         uetq('track', 'ViewProducts');
                     }
 
@@ -386,7 +386,7 @@
                                                         "checkout_started",
                                                         { type: "contents" }
                                                     );
-                                                    rdt('track', 'InitiateCheckout');
+                                                    rdt('track', 'AddToCart');
                                                     uetq('track', 'InitiateCheckout');
                                                     gtag('event', 'begin_checkout', {
                                                         'event_category': 'ecommerce',
@@ -719,7 +719,6 @@
                 "interested",
                 { type: "contents" }
             );
-            rdt('track', 'Interested');
             window.uetq = window.uetq || [];
             window.uetq.push('event', 'interested', {});
             
@@ -740,7 +739,6 @@
                 "potential",
                 { type: "contents" }
             );
-            rdt('track', 'Potential');
             window.uetq = window.uetq || [];
             window.uetq.push('event', 'potential', {});
 
@@ -761,7 +759,7 @@
                 "view_signup",
                 { type: "contents" }
             );
-            rdt('track', 'ViewSignup');
+            rdt('track', 'Lead');
             window.uetq = window.uetq || [];
             window.uetq.push('event', 'view_signup', {});
             
@@ -782,7 +780,6 @@
                 "interested",
                 { type: "contents" }
             );
-            rdt('track', 'Likely');
             window.uetq = window.uetq || [];
             window.uetq.push('event', 'likely', {});
 
@@ -802,7 +799,6 @@
                 "view_painting",
                 { type: "contents" }
             );
-            rdt('track', 'ViewPainting');
             window.uetq = window.uetq || [];
             window.uetq.push('event', 'view_painting', {});
         });
