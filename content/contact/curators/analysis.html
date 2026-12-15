@@ -190,6 +190,28 @@ https://cdn.jsdelivr.net/npm/chartjs-chart-funnel@4.2.5/build/index.umd.min.js
     <p>
         The number of exhibits a painting has appeared in is also negatively associated with its sale price. I believe this may reflect correlation rather than causation: paintings that take longer to sell have more opportunities to be included in additional exhibits.
     </p>
+    
+    <h2>This Causes Price Confusion</h2>
+    <p>
+        The previous pricing equation could produce very different prices for paintings of the same size, even when they were displayed side by side. Factors such as realism, emotional rating, prizes, and the year painted could therefore make two equally sized works appear confusingly different in value to consumers.
+    </p>
+    <p>
+        To make my pricing more understandable and consistent, I settled on a simplified size-based model:
+    </p>
+    <blockquote style="text-align: center; font-style: italic;">
+        Original Painting Price = 32 × (Width × Height)<sup>0.56</sup><br>
+        Commission Price = 50 × (Width × Height)<sup>0.6</sup>
+    </blockquote>
+
+    <p>
+        The pricing model is designed around the most common studio sizes, such as 8 × 10, 11 × 14, 16 × 20, 24 × 30, and 36 × 48 inches. These familiar proportions make it easier to compare work at a glance while keeping the price consistent as a painting's dimensions change.
+    </p>
+
+    {{< img span="image fit" src="../pricing.jpg" alt="Painting pricing model" title="Painting pricing model" >}}
+
+    <p>
+        These formulas establish two boundaries for my work. The original-painting formula sets the lower cost I am willing to accept for the effort involved in creating a painting, while the commission formula establishes an upper boundary and limits my market cap of collectors until I can gain more attention and a larger collector base.
+    </p>
 
     <br>
 
@@ -209,14 +231,14 @@ https://cdn.jsdelivr.net/npm/chartjs-chart-funnel@4.2.5/build/index.umd.min.js
             datasets: [
                 {
                     label: 'Online Orders',
-                    data: [0, 0, 2, 7, 4, 27, 29, 24, 19, 185, 61, 38],
+                    data: [0, 0, 2, 7, 4, 27, 29, 24, 19, 185, 61, 99],
                     borderColor: 'rgb(75, 192, 192)',
                     tension: 0.1,
                     yAxisID: 'y1'
                 },
                 {
                     label: 'Online Revenue',
-                    data: [0, 0, 935, 1091, 957, 2595, 3350, 1820, 3560, 3500, 5637, 5915],
+                    data: [0, 0, 935, 1091, 957, 2595, 3350, 1820, 3560, 3500, 5637, 9732],
                     borderColor: 'rgb(255, 99, 132)',
                     tension: 0.1,
                     yAxisID: 'y2'
