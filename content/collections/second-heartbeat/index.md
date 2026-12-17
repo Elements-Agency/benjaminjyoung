@@ -13,9 +13,13 @@ paintings:
       image: hallelujah.jpg
       story: /story/hallelujah/
       sold: false
-      original: /shop/#!/p/691515054
+      original: https://shop.benjaminjyoung.com/products/hallelujah-original-oil-painting
       reproductions: true
-      reproduction: /shop/#!/p/691515048
+      reproduction: https://shop.benjaminjyoung.com/products/hallelujah-giclee-reproduction
+    - name: The Dam Breaks
+      image: the-dam-breaks.jpg
+      story: /story/the-dam-breaks/
+      original: /story/the-dam-breaks/
     
 ---
 

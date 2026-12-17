@@ -1,5 +1,5 @@
 ---
-date: 2024-01-01
+date: 2026-12-01
 title: Winter Escape
 subtitle: Short Winter Narrative Story
 secondary: Watercolor Winter Narrative Landscape Scenes
@@ -19,7 +19,7 @@ paintings:
     - name: Sailing Away
       image: sailing-away.jpg
       sold: true
-      original: /shop/#!/p/670400475
+      original: https://shop.benjaminjyoung.com/products/sailing-away-original-watercolor-painting
       reproductions: true
       reproduction: /shop/#!/p/763016635
       link: /artwork/sailing-away/
@@ -38,11 +38,11 @@ paintings:
       sold: true
       original: /shop/#!/p/670473779
       reproductions: true
-      reproduction: /shop/#!/p/763020631
+      reproduction: https://shop.benjaminjyoung.com/products/silent-reflections-giclee-print
       link: /artwork/silent-reflections/
     - name: Just Out Of Reach
       image: just-out-of-reach.jpg
-      original: /shop/#!/p/745421967
+      original: https://shop.benjaminjyoung.com/products/just-out-of-reach-original-watercolor-painting
       reproductions: false
       link: /artwork/just-out-of-reach/
     

@@ -12,23 +12,23 @@ paintings:
       image: corporate-contempt.jpg
       story: /story/corporate-contempt/
       sold: true
-      original: /shop/#!/p/734463473
+      original: https://shop.benjaminjyoung.com/products/corporate-contempt-original-watercolor-painting
       reproductions: true
-      reproduction: /shop/#!/p/734463429
+      reproduction: https://shop.benjaminjyoung.com/products/corporate-contempt-giclee-reproduction
     - name: Hallelujah
       image: hallelujah.jpg
       story: /story/hallelujah/
       sold: false
-      original: /shop/#!/p/691515054
+      original: https://shop.benjaminjyoung.com/products/hallelujah-original-oil-painting
       reproductions: true
-      reproduction: /shop/#!/p/691515048
+      reproduction: https://shop.benjaminjyoung.com/products/hallelujah-giclee-reproduction
     - name: Dying In A Snowfall
       image: dying-in-a-snowfall.jpg
       story: /story/dying-in-a-snowfall/
       sold: true
-      original: /shop/#!/p/734463471
+      original: https://shop.benjaminjyoung.com/products/dying-in-a-snowfall-original-watercolor-painting
       reproductions: true
-      reproduction: /shop/#!/p/734461906
+      reproduction: https://shop.benjaminjyoung.com/products/dying-in-a-snowfall-giclee-reproduction
     
 
 ---

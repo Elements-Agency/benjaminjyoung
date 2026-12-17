@@ -1,5 +1,5 @@
 ---
-date: 2026-01-01
+date: 2025-01-01
 title: Colors Of Winter
 subtitle: Visited Winter Landscapes
 secondary: Watercolor 5x7in Winter Scenes
@@ -23,6 +23,13 @@ paintings:
       reproductions: true
       reproduction: https://shop.benjaminjyoung.com/products/winter-birch-giclee-reproduction
       link: /artwork/winter-birch-i/
+    - name: Winter Mountain I
+      image: winter-mountain-i.jpg
+      sold: false
+      original: https://shop.benjaminjyoung.com/products/winter-mountain-original-watercolor-painting
+      reproductions: true
+      reproduction: https://shop.benjaminjyoung.com/products/winter-mountain-giclee-reproduction
+      link: /artwork/winter-mountain-i/
     - name: Winter Pasture I
       image: winter-pasture-i.jpg
       sold: true
@@ -30,6 +37,8 @@ paintings:
       reproductions: true
       reproduction: https://shop.benjaminjyoung.com/products/winter-pasture-giclee-reproduction
       link: /artwork/winter-pasture-i/
+    - name: Winter Factory I
+      image: winter-factory-i.jpg
     
 ---
 

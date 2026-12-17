@@ -13,23 +13,23 @@ paintings:
       image: final-embrace.jpg
       story: /story/final-embrace/
       sold: true
-      original: /shop/#!/p/716381943
+      original: https://shop.benjaminjyoung.com/products/final-embrace-original-painting
       reproductions: true
-      reproduction: /shop/#!/p/716135890
+      reproduction: https://shop.benjaminjyoung.com/products/final-embrace-giclee-reproduction
     - name: The Artist's Assistant
       image: the-artists-assistant.jpg
       story: /story/the-artists-assistant/
       sold: true
       original: /shop/#!/p/675661538
       reproductions: true
-      reproduction: /shop/#!/p/683098813
+      reproduction: https://shop.benjaminjyoung.com/products/the-artists-assistant-giclee-reproduction
     - name: Avalanche Lilies
       image: avalanche-lilies.jpg
       story: /story/avalanche-lilies/
       sold: true
-      original: /shop/#!/p/718508603
+      original: https://shop.benjaminjyoung.com/products/avalanche-lilies-original-watercolor-painting
       reproductions: true
-      reproduction: /shop/#!/p/718515517
+      reproduction: https://shop.benjaminjyoung.com/products/avalanche-lilies-giclee-reproduction
     
 
 ---
