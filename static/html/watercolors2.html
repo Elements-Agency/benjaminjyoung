@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benjamin J. Young | From Darkness to Light — Fine Art &amp; Limited Editions</title>
+  <meta name="description" content="From Darkness to Light: A 10-chapter drybrush watercolor retrospective by Benjamin J. Young. Acquire original paintings on 100% cotton paper or limited-edition archival giclée prints." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '61556301758002');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=61556301758002&ev=PageView&noscript=1" alt="" />
+  </noscript>
+  <!-- End Meta Pixel Code -->
+
+  <style>
+    :root {
+      --bg: #0f0e0d;
+      --bg-elevated: #171513;
+      --bg-card: #1c1917;
+      --border: rgba(235, 226, 212, 0.12);
+      --text: #f3ede4;
+      --text-muted: #b5aa9a;
+      --accent: #c8a26a;
+      --accent-hover: #ddb982;
+      --danger: #c96f53;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --max-w: 1180px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* Announcement Bar */
+    .announcement-bar {
+      background: #231914;
+      border-bottom: 1px solid rgba(200, 162, 106, 0.28);
+      padding: 0.6rem 1.25rem;
+      text-align: center;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      color: #f3e4ce;
+    }
+    .announcement-bar strong { color: var(--accent); font-weight: 600; }
+    .announcement-bar a {
+      margin-left: 0.75rem;
+      color: var(--accent);
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 1px;
+      font-weight: 500;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 14, 13, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .brand-sub {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.82rem 1.45rem;
+      font-size: 0.86rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border-radius: 3px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #141210;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-sm { padding: 0.55rem 1rem; font-size: 0.8rem; }
+
+    /* Layout Helpers */
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 1.5rem; }
+    section { padding: 5.5rem 0; }
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      margin-bottom: 0.85rem;
+      display: block;
+    }
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      line-height: 1.15;
+    }
+    h1 { font-size: clamp(2.6rem, 5vw, 4.4rem); }
+    h2 { font-size: clamp(2rem, 3.6vw, 3rem); margin-bottom: 1rem; }
+    h3 { font-size: 1.5rem; }
+    .lead { color: var(--text-muted); font-size: 1.08rem; max-width: 68ch; }
+
+    /* Hero */
+    .hero {
+      padding: 5.5rem 0 4.5rem;
+      background: radial-gradient(circle at 75% 25%, rgba(200, 162, 106, 0.11), transparent 52%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+    .hero-quote {
+      margin: 1.5rem 0 2rem;
+      font-family: var(--serif);
+      font-size: 1.32rem;
+      font-style: italic;
+      color: #ded4c6;
+      border-left: 2px solid var(--accent);
+      padding-left: 1.25rem;
+      max-width: 58ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 2.25rem;
+    }
+    .hero-callout {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 1.75rem;
+      border-radius: 4px;
+    }
+    .hero-callout-preview {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #141210;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-callout-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-callout-fallback {
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 1rem;
+      line-height: 1.4;
+    }
+    .hero-callout .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--danger);
+      border: 1px solid rgba(201, 111, 83, 0.4);
+      padding: 0.25rem 0.55rem;
+      margin-bottom: 0.9rem;
+    }
+    .hero-callout p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      margin: 0.75rem 0 1.25rem;
+    }
+
+    /* Curatorial / Social Proof Strip */
+    .proof-section {
+      padding: 3.25rem 0;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+    }
+    .lineage-note {
+      max-width: 780px;
+      margin: 0 auto 2.5rem;
+      text-align: center;
+    }
+    .lineage-note blockquote {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-style: italic;
+      color: var(--text);
+      margin-bottom: 0.55rem;
+    }
+    .lineage-note cite {
+      font-style: normal;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+    }
+    .stat-card { text-align: center; padding: 0.5rem 1rem; }
+    .stat-value {
+      font-family: var(--serif);
+      font-size: 2.15rem;
+      color: var(--accent);
+      line-height: 1.1;
+      margin-bottom: 0.35rem;
+    }
+    .stat-label { font-size: 0.86rem; color: var(--text-muted); }
+
+    /* Plates Grid with Compact Thumbnails */
+    .plates-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.75rem;
+    }
+    .plate-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      transition: border-color 0.2s ease;
+    }
+    .plate-card:hover { border-color: rgba(200, 162, 106, 0.5); }
+    .plate-thumb {
+      width: 118px;
+      min-width: 118px;
+      background: #141210;
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .plate-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .plate-thumb-fallback {
+      font-family: var(--serif);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 0.65rem;
+      line-height: 1.3;
+    }
+    .plate-body { padding: 1.25rem 1.35rem; display: flex; flex-direction: column; flex: 1; }
+    .plate-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.4rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+    .status-badge {
+      padding: 0.18rem 0.48rem;
+      border-radius: 2px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      background: rgba(200, 162, 106, 0.14);
+      color: var(--accent);
+    }
+    .status-badge.original-available {
+      background: rgba(114, 179, 131, 0.16);
+      color: #96d1a5;
+      border: 1px solid rgba(114, 179, 131, 0.35);
+    }
+    .status-badge.retiring {
+      background: rgba(201, 111, 83, 0.18);
+      color: #f09e83;
+    }
+    .plate-title { font-family: var(--serif); font-size: 1.4rem; margin-bottom: 0.35rem; }
+    .plate-hook { font-size: 0.87rem; color: var(--text-muted); margin-bottom: 1rem; flex: 1; line-height: 1.5; }
+    .plate-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+
+    /* Additional Watercolor Landscapes Section */
+    .landscapes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .landscape-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease;
+    }
+    .landscape-card:hover { border-color: rgba(200, 162, 106, 0.5); }
+    .landscape-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #141210;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .landscape-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .landscape-body {
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .landscape-body p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin: 0.45rem 0 1.15rem;
+      flex: 1;
+    }
+
+    /* About Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+    .studio-quote {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 2.25rem;
+      border-radius: 4px;
+    }
+    .studio-quote blockquote {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-style: italic;
+      line-height: 1.45;
+      margin-bottom: 1.25rem;
+    }
+    .about-copy p { color: var(--text-muted); margin-bottom: 1.15rem; }
+    .about-copy strong { color: var(--text); font-weight: 500; }
+
+    /* Collector Standards */
+    .standards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.75rem;
+      margin-top: 2.5rem;
+    }
+    .standard-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 2.25rem;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+    }
+    .standard-card ul {
+      list-style: none;
+      margin: 1.25rem 0 1.75rem;
+      flex: 1;
+    }
+    .standard-card li {
+      position: relative;
+      padding-left: 1.15rem;
+      margin-bottom: 0.7rem;
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+    .standard-card li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+    }
+
+    /* Single Inquiry Form */
+    .inquiry-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 2.75rem;
+      border-radius: 4px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+      margin-top: 1.75rem;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 0.45rem; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 0.82rem; color: var(--text-muted); letter-spacing: 0.03em; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 0.8rem 0.95rem;
+      font-family: var(--sans);
+      font-size: 0.92rem;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    textarea { min-height: 115px; resize: vertical; }
+    .form-note { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.85rem; }
+    .form-success {
+      display: none;
+      margin-top: 1.5rem;
+      padding: 1.75rem;
+      background: rgba(200, 162, 106, 0.09);
+      border: 1px solid rgba(200, 162, 106, 0.35);
+      border-radius: 4px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 860px) {
+      .hero-grid, .about-grid, .standards-grid, .plates-grid, .stats-grid, .form-grid, .landscapes-grid {
+        grid-template-columns: 1fr;
+      }
+      .plate-thumb {
+        width: 96px;
+        min-width: 96px;
+      }
+      .nav-links { display: none; }
+      .inquiry-wrap { padding: 1.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <strong>Final Release Notice:</strong> Limited-edition archival giclée prints of <em>One Last Walk With Izzy</em> retire permanently on <strong>December 31, 2026</strong>.
+    <a href="https://shop.benjaminjyoung.com" target="_blank" rel="noopener" data-track="shop_click" data-source="announcement_bar">Acquire Print →</a>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="https://benjaminjyoung.com" class="brand">
+        <span class="brand-name">Benjamin J. Young</span>
+        <span class="brand-sub">Representational Realism • Fine Art</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#collection">The Collection</a>
+        <a href="#landscapes">Landscapes</a>
+        <a href="#about">About the Artist</a>
+        <a href="#standards">Collector Standards</a>
+        <a href="#inquire">Collector Inquiries</a>
+      </nav>
+      <a href="https://shop.benjaminjyoung.com/collections/giclee-prints" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-track="shop_click" data-source="header_cta">Shop Prints</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">A Narrative Retrospective • Watercolor &amp; Archival Editions</span>
+        <h1>From Darkness to Light:<br />A Life Story Told on Paper</h1>
+        <p class="hero-quote">
+          “My narrative watercolor paintings trace a lived journey through loss, an unexpected end to my software engineering career, a cancer diagnosis, and the quiet beauty that remains. From darkness to light—quiet chiaroscuro born of endurance.”
+        </p>
+        <div class="hero-actions">
+          <a href="https://shop.benjaminjyoung.com/collections/giclee-prints" target="_blank" rel="noopener" class="btn btn-primary" data-track="shop_click" data-source="hero_primary">Acquire Limited Editions</a>
+          <a href="#collection" class="btn btn-outline">Experience the 10-Work Narrative ↓</a>
+        </div>
+      </div>
+
+      <aside class="hero-callout">
+        <div class="hero-callout-preview">
+          <img src="/images/one-last-walk-with-izzy.jpg" alt="One Last Walk With Izzy by Benjamin J. Young" loading="eager" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div class="hero-callout-fallback" style="display:none;"><em>One Last Walk With Izzy</em><br /><span style="font-size:0.75rem; opacity:0.75;">Preview Image</span></div>
+        </div>
+        <span class="tag">Retiring Dec 31, 2026</span>
+        <h3>Plate X: <em>One Last Walk With Izzy</em></h3>
+        <p>
+          The closing chapter of the ten-work retrospective. Original is sold; archival pigment ink prints on museum-grade matte paper will be permanently retired at midnight on December 31, 2026.
+        </p>
+        <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+          <a href="https://shop.benjaminjyoung.com/products/one-last-walk-with-izzy-giclee-limited-reproduction" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-track="shop_click" data-source="hero_izzy_callout">Shop Retiring Edition</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Audited Social Proof Strip -->
+  <section class="proof-section">
+    <div class="container">
+      <div class="lineage-note">
+        <blockquote>
+          “Working in the lineage of Andrew Wyeth’s quiet psychological realism, Young pairs a restrained mineral palette with chiaroscuro storytelling—capturing solitary resilience without sentimentality.”
+        </blockquote>
+        <cite>Artist’s Statement on Technique &amp; Lineage</cite>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">30+ Exhibitions</div>
+          <div class="stat-label">Juried &amp; Invitational Shows, Including the Massillon Museum</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">AWS 2026</div>
+          <div class="stat-label">Accepted into the American Watercolor Society Associate Members Exhibition</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">9 of 10 Sold</div>
+          <div class="stat-label">Only <em>I’m Sorry, It’s Cancer</em> Original Remains Available</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Exhibition Walkthrough: Plates I – X -->
+  <section id="collection">
+    <div class="container">
+      <span class="eyebrow">Exhibition Walkthrough • Plates I – X</span>
+      <h2>From Darkness to Light — The Ten Chapters</h2>
+      <p class="lead">
+        Sequenced at an emotionally resonant level, each work marks a threshold—moving from diagnosis and isolation toward stillness, endurance, and grace. Nine of the ten originals in this collection are sold; only <strong>Plate I: <em>I’m Sorry, It’s Cancer</em></strong> remains available as an original watercolor.
+      </p>
+
+      <div class="plates-grid" id="plates-container">
+        <!-- Populated dynamically via JS with compact thumbnail previews -->
+      </div>
+    </div>
+  </section>
+
+  <!-- About the Artist -->
+  <section id="about" style="background: var(--bg-elevated); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container about-grid">
+      <div class="studio-quote">
+        <span class="eyebrow">Studio Archive • Ohio, USA</span>
+        <blockquote>
+          “I have used my painting as a way of healing, meditation, and reflection. My hope is that these quiet, honest moments on paper offer you a place to pause, reflect, and feel deeply connected to the beauty that remains.”
+        </blockquote>
+        <div style="font-size:0.88rem; color:var(--accent); letter-spacing:0.06em; text-transform:uppercase;">Benjamin J. Young</div>
+      </div>
+
+      <div class="about-copy">
+        <span class="eyebrow">The Artist Behind the Brush</span>
+        <h2>Quiet Honesty in Drybrush Watercolor &amp; Mineral Pigments</h2>
+        <p>
+          Benjamin J. Young’s path to fine art began not in an academic atelier, but after an abrupt and unexpected end to his career in software engineering left him starting over from scratch. With no conventional path back, Young turned to paper and pigment out of necessity—developing an intimate, labor-intensive approach to <strong>drybrush watercolor on 100% cotton paper</strong>, alongside work in oil and egg tempera.
+        </p>
+        <p>
+          Working primarily with a restrained mineral and Zorn-inspired palette—ivory black, burnt umber, yellow ochre, Venetian red, and Ultramarine blue—Young strips away superfluous color to heighten emotional weight and chiaroscuro contrast. Every layer of drybrush pigment is built slowly, allowing the tooth of the cotton rag to breathe through shadow and muted light.
+        </p>
+        <p>
+          Entering his fourth year of painting, Young’s work has been featured in <strong>over 30 juried and invitational exhibitions</strong>, including the <strong>Massillon Museum’s Stark County Artists Exhibition</strong> and the <strong>American Watercolor Society’s 2026 Associate Members Exhibition</strong>. Recent honors include <strong>2nd Place in the Rod Meadows Art Call</strong>, <strong>1st Place in “Darkness to Light”</strong> (2026 Door2Art Show), <strong>1st Place in Watercolor Portrait</strong> (2026 Stark County Fair), and an <strong>Honorable Mention</strong> at the <strong>3rd Annual ActLoCLE</strong> exhibition in Cleveland, Ohio.
+        </p>
+        <div style="display:flex; gap:0.85rem; flex-wrap:wrap; margin-top:1.75rem;">
+          <a href="https://benjaminjyoung.com" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Visit Official Artist Portfolio →</a>
+          <a href="https://shop.benjaminjyoung.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-track="shop_click" data-source="about_cta">Browse Current Releases →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collector Standards -->
+  <section id="standards">
+    <div class="container">
+      <span class="eyebrow">Archival Craftsmanship &amp; Stewardship</span>
+      <h2>Collector Standards &amp; Editions</h2>
+      <p class="lead">
+        Whether acquiring the final available original painting from this series or a capped archival edition, every work is prepared to endure. Looking for framing tips? Review <em>The Art Collector’s Framing &amp; Display Guide</em> after submitting an inquiry below.
+      </p>
+
+      <div class="standards-grid">
+        <div class="standard-card">
+          <span class="eyebrow">One-of-One Works • 1 Remaining</span>
+          <h3>Original Drybrush Watercolors</h3>
+          <p style="color:var(--text-muted); font-size:0.93rem; margin-top:0.5rem;">
+            Executed by hand on heavyweight <strong>100% cotton archival paper</strong> using traditional lightfast mineral pigments. Only <strong>Plate I: <em>I’m Sorry, It’s Cancer</em></strong> remains available from this 10-work collection.
+          </p>
+          <ul>
+            <li>100% cotton rag archival paper with traditional mineral pigments</li>
+            <li>Shipped unframed, carefully rolled in a protective archival sleeve inside a heavy-duty reinforced tube so your framer can tailor the presentation</li>
+            <li>Includes complimentary full-value shipping insurance worldwide</li>
+          </ul>
+          <a href="#inquire" class="btn btn-outline" data-prefill-work="I. I'm Sorry, It's Cancer (Only Available Original)" data-prefill-type="Original Drybrush Watercolor">Inquire on <em>I’m Sorry, It’s Cancer</em></a>
+        </div>
+
+        <div class="standard-card">
+          <span class="eyebrow">Capped Edition Runs</span>
+          <h3>Limited-Edition Archival Releases</h3>
+          <p style="color:var(--text-muted); font-size:0.93rem; margin-top:0.5rem;">
+            Produced via print-on-demand studio fulfillment to faithfully preserve the subtle drybrush grain, chiaroscuro tonal transitions, and warm paper undertones of the original paintings.
+          </p>
+          <ul>
+            <li>Printed with museum-grade archival pigment inks on museum-grade matte paper</li>
+            <li>Shipped unframed, rolled in a protective plastic sleeve inside a heavy-duty mailing tube</li>
+            <li>Strictly capped release windows—once an edition retires, it is never reprinted</li>
+          </ul>
+          <a href="https://shop.benjaminjyoung.com/collections/giclee-prints" target="_blank" rel="noopener" class="btn btn-primary" data-track="shop_click" data-source="standards_prints">Acquire Limited Editions Online</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Single Unified Inquiry Form -->
+  <section id="inquire" style="background: var(--bg-elevated); border-top: 1px solid var(--border);">
+    <div class="container">
+      <div class="inquiry-wrap">
+        <span class="eyebrow">Private Acquisition &amp; Advisory</span>
+        <h2>Private Collector Inquiry</h2>
+        <p class="lead" style="font-size:0.98rem;">
+          Inquire directly via email or written message regarding the final available original (<em>I’m Sorry, It’s Cancer</em>) or retiring editions from the ten-work retrospective.
+        </p>
+
+        <form id="collector-form">
+          <input type="hidden" id="utm-campaign" name="utm_campaign" value="" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="full-name">Full Name *</label>
+              <input type="text" id="full-name" name="full_name" required placeholder="Your name" />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" required placeholder="you@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="work-interest">Work of Interest</label>
+              <select id="work-interest" name="work_interest">
+                <option value="General Collection / Multiple Works">General Collection / Multiple Works</option>
+                <option value="I. I'm Sorry, It's Cancer (Only Available Original)">I. I'm Sorry, It's Cancer (Only Available Original)</option>
+                <option value="II. Dying in a Snowfall (Print Only)">II. Dying in a Snowfall (Print Only)</option>
+                <option value="III. In The Dark (Print Only)">III. In The Dark (Print Only)</option>
+                <option value="IV. Corporate Contempt (Print Only)">IV. Corporate Contempt (Print Only)</option>
+                <option value="V. Circus Act (Print Only)">V. Circus Act (Print Only)</option>
+                <option value="VI. Howard's Hills (Print Only)">VI. Howard's Hills (Print Only)</option>
+                <option value="VII. Defeat (Print Only)">VII. Defeat (Print Only)</option>
+                <option value="VIII. Coming Home (Print Only)">VIII. Coming Home (Print Only)</option>
+                <option value="IX. Okay Now (Print Only)">IX. Okay Now (Print Only)</option>
+                <option value="X. One Last Walk With Izzy (Retiring Dec 31, 2026)">X. One Last Walk With Izzy (Retiring Dec 31, 2026)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="acq-pref">Acquisition Preference</label>
+              <select id="acq-pref" name="acquisition_preference">
+                <option value="Original Drybrush Watercolor">Original Drybrush Watercolor (Plate I Only)</option>
+                <option value="Limited-Edition Archival Giclée Print">Limited-Edition Archival Giclée Print</option>
+                <option value="Both / Open to Guidance">Both / Open to Guidance</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="notes">Notes or Questions (Wall Width, Framing Goals, Location)</label>
+              <textarea id="notes" name="notes" placeholder="Share your preferred wall space or questions about availability..."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="margin-top:1.35rem; width:100%;">Send Private Inquiry</button>
+          <p class="form-note">Direct studio reply via email or written text. Complimentary worldwide shipping insurance on originals.</p>
+        </form>
+
+        <div id="form-success" class="form-success">
+          <h3>Inquiry Received</h3>
+          <p style="color:var(--text-muted); margin:0.65rem 0 1.2rem; font-size:0.93rem;">
+            Thank you. Your collector inquiry has been recorded for Benjamin J. Young’s studio—you will receive a written reply by email with availability and sizing details. If you’d like to check immediate print availability now, visit the online shop below.
+          </p>
+          <a href="https://shop.benjaminjyoung.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-track="shop_click" data-source="post_submit">Proceed to shop.benjaminjyoung.com →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Beyond the Ten-Chapter Series: Additional Watercolor Landscapes -->
+  <section id="landscapes" style="border-top: 1px solid var(--border);">
+    <div class="container">
+      <span class="eyebrow">Beyond the Ten-Chapter Series</span>
+      <h2>Additional Watercolor Landscapes</h2>
+      <p class="lead">
+        Standalone landscape studies in drybrush watercolor—quiet coastal marshes, winter horizons, and open air captured outside the <em>From Darkness to Light</em> narrative sequence.
+      </p>
+
+      <div class="landscapes-grid" id="landscapes-container">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 Benjamin J. Young Fine Art. All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="https://benjaminjyoung.com">Artist Website</a>
+        <a href="https://shop.benjaminjyoung.com" target="_blank" rel="noopener" data-track="shop_click" data-source="footer">Collector Shop</a>
+        <a href="#collection">The 10 Works</a>
+        <a href="#landscapes">Landscapes</a>
+        <a href="#inquire">Inquire</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Replace each `img` path below with your actual painting image URL/filename if needed
+    const plates = [
+      { id: "I. I'm Sorry, It's Cancer (Only Available Original)", num: "Plate I", title: "I'm Sorry, It's Cancer", status: "Original Available", badgeClass: "original-available", originalAvailable: true, img: "/images/im-sorry-its-cancer.jpg", hook: "The opening threshold of diagnosis—spare shadow and unblinking stillness rendered in drybrush watercolor.", url: "/story/im-sorry-its-cancer" },
+      { id: "II. Dying in a Snowfall (Print Only)", num: "Plate II", title: "Dying in a Snowfall", status: "Original Sold • Print Only", badgeClass: "", originalAvailable: false, img: "/images/dying-in-a-snowfall.jpg", hook: "Muted winter light and isolation, balancing cool mineral tones against fragile human endurance.", url: "/story/dying-in-a-snowfall" },
+      { id: "III. In The Dark (Print Only)", num: "Plate III", title: "In The Dark", status: "Original Sold • Print Only", badgeClass: "", originalAvailable: false, img: "/images/in-the-dark.jpg", hook: "A study in deep chiaroscuro where the tooth of 100% cotton rag carries the quiet tension of waiting.", url: "/story/in-the-dark" },
+      { id: "IV. Corporate Contempt (Print Only)", num: "Plate IV", title: "Corporate Contempt", status: "Original Sold • Print Only", badgeClass: "", originalAvailable: false, img: "/images/corporate-contempt.jpg", hook: "An unflinching look at the abrupt end of one chapter and the necessity of building a new life on paper.", url: "/story/corporate-contempt" },
+      { id: "V. Circus Act (Print Only)", num: "Plate V", title: "Circus Act", status: "Original Sold • Print Only", badgeClass: "", originalAvailable: false, img: "/images/circus-act.jpg", hook: "Performance and vulnerability in restrained earth pigments—original placed in a private collection.", url: "/story/circus-act" },
+      { id: "VI. Howard's Hills (Print Only)", num: "Plate VI", title: "Howard's Hills", status: "Original Sold • Print Only", badgeClass: "", originalAvailable: false, img: "/images/howards-hills.jpg", hook: "A quiet study of rolling hills and the human figure in isolation—rendered with mineral pigments on 100% cotton rag.", url: "/story/howards-hills" },
+      { id: "VII. Defeat (Print Only)", num: "Plate VII", title: "Defeat", status: "Original Sold • Print Only", badgeClass: "", originalAvailable: false, img: "/images/defeat.jpg", hook: "An unflinching look at exhaustion—stripping away ornament to honor the weight of starting over.", url: "/story/defeat" },
+      { id: "VIII. Coming Home (Print Only)", num: "Plate VIII", title: "Coming Home", status: "Original Sold • Print Only", badgeClass: "", originalAvailable: false, img: "/images/coming-home.jpg", hook: "Warmth returning at the edge of shadow, marking the slow turn from survival to living.", url: "/story/coming-home" },
+      { id: "IX. Okay Now (Print Only)", num: "Plate IX", title: "Okay Now", status: "Original Sold • Print Only", badgeClass: "", originalAvailable: false, img: "/images/okay-now.jpg", hook: "Quiet acceptance rendered with light drybrush layering and open paper highlights.", url: "/story/okay-now" },
+      { id: "X. One Last Walk With Izzy (Retiring Dec 31, 2026)", num: "Plate X", title: "One Last Walk With Izzy", status: "Sold • Retiring Dec 31", badgeClass: "retiring", originalAvailable: false, img: "/images/one-last-walk-with-izzy.jpg", hook: "The closing chapter of the retrospective. Limited-edition archival prints retire permanently on December 31, 2026.", url: "/story/one-last-walk-with-izzy" }
+    ];
+
+    const container = document.getElementById("plates-container");
+    plates.forEach((p) => {
+      const card = document.createElement("article");
+      card.className = "plate-card";
+
+      card.innerHTML = `
+        <div class="plate-thumb">
+            <img src="${p.img}" alt="${p.title} by Benjamin J. Young" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div class="plate-thumb-fallback" style="display:none;">${p.num}<br/><span style="font-size:0.7rem; opacity:0.75;">Preview</span></div>
+        </div>
+        <div class="plate-body">
+          <div class="plate-meta">
+            <span>${p.num}</span>
+            <span class="status-badge ${p.badgeClass}">${p.status}</span>
+          </div>
+          <h3 class="plate-title">${p.title}</h3>
+          <p class="plate-hook">${p.hook}</p>
+          <div class="plate-actions">
+            <a href="${p.url}#acquire" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-track="shop_click" data-source="plate_card">Acquire Print</a>
+            <a href="${p.url}" class="btn btn-outline btn-sm" data-prefill-work="${p.id}" data-track="more_click" data-prefill-type="Read More About This Painting">Learn More</a>
+          </div>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+
+    // Additional watercolor landscapes (outside the 10-chapter series)
+    const landscapes = [
+      {
+        title: "Avalanche Lilies",
+        meta: "Watercolor Landscape • Mount Rainier National Park",
+        img: "/images/avalanche-lilies.jpg",
+        desc: "A quiet springtime study of alpine flora and snowmelt, rendered in mineral pigments on 100% cotton rag.",
+        url: "https://shop.benjaminjyoung.com/products/avalanche-lilies-original-watercolor-painting"
+      },
+      {
+        title: "Erie Rock II",
+        meta: "Watercolor Landscape • Lake Erie Shoreline",
+        img: "/images/erie-rock-ii.jpg",
+        desc: "A coastal study capturing the interplay of light and shadow on weathered rocks along Lake Erie, emphasizing texture and tonal contrast.",
+        url: "https://shop.benjaminjyoung.com/products/erie-rock-ii-original-watercolor-painting"
+      },
+      {
+        title: "Winter Barn I",
+        meta: "Watercolor Landscape • Rural Ohio",
+        img: "/images/winter-barn-i.jpg",
+        desc: "A serene winter scene of a solitary barn, highlighting the quietude and stillness of rural landscapes in muted mineral tones.",
+        url: "https://shop.benjaminjyoung.com/products/winter-barn-original-watercolor-painting"
+      },
+      {
+        title: "Winter Mountain I",
+        meta: "Watercolor Landscape • Mountain Range",
+        img: "/images/winter-mountain-i.jpg",
+        desc: "A distant mountain range under a winter sky, capturing the subtle gradations of light and shadow across the peaks and valleys.",
+        url: "https://shop.benjaminjyoung.com/products/winter-mountain-original-watercolor-painting"
+      },
+      {
+        title: "Winter Birch I",
+        meta: "Watercolor Landscape • Rural Ohio",
+        img: "/images/winter-birch-i.jpg",
+        desc: "A quiet winter scene of birch trees in a snow-covered field, emphasizing the interplay of light and shadow on the textured bark and ground.",
+        url: "https://shop.benjaminjyoung.com/products/winter-birch-original-watercolor-painting"
+      },
+      {
+        title: "Winter Pasture I",
+        meta: "Watercolor Landscape • Ohio Countryside",
+        img: "/images/winter-pasture-i.jpg",
+        desc: "A serene winter pasture scene, capturing the stillness and muted tones of the landscape with delicate drybrush techniques.",
+        url: "https://shop.benjaminjyoung.com/products/winter-pasture-original-watercolor-painting"
+      },
+      /*{
+        title: "Borrowed Light",
+        meta: "Watercolor Landscape • Ohio Countryside",
+        img: "/images/borrowed-light.jpg",
+        desc: "A study of light filtering through bare trees onto a snow-covered field, capturing the subtle gradations of shadow and reflection.",
+        url: "https://shop.benjaminjyoung.com/products/borrowed-light-original-watercolor-painting"
+      },
+      {
+        title: "Grass on Rehoboth",
+        meta: "Watercolor Landscape • Delaware Coast",
+        img: "/images/grass-on-rehoboth.jpg",
+        desc: "Dry winter dune grass leaning in the coastal wind, built with restrained ochre, umber, and muted slate washes.",
+        url: "https://shop.benjaminjyoung.com/products/grass-on-rehoboth-original-watercolor-painting"
+      },
+
+      {
+        title: "Fishing Bay",
+        meta: "Watercolor Landscape • Delaware Marshes",
+        img: "/images/fishing-bay.jpg",
+        desc: "Quiet tidal horizon and winter stillness rendered in sparse layers of mineral pigment on 100% cotton rag.",
+        url: "https://shop.benjaminjyoung.com/products/fishing-bay-original-watercolor-painting"
+      },*/
+    ];
+
+    const landscapesContainer = document.getElementById("landscapes-container");
+    landscapes.forEach((l) => {
+      const card = document.createElement("article");
+      card.className = "landscape-card";
+      card.innerHTML = `
+        <div class="landscape-thumb">
+          <img src="${l.img}" alt="${l.title} by Benjamin J. Young" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div class="plate-thumb-fallback" style="display:none;">${l.title}<br/><span style="font-size:0.7rem; opacity:0.75;">Landscape Preview</span></div>
+        </div>
+        <div class="landscape-body">
+          <div class="plate-meta"><span>${l.meta}</span></div>
+          <h3 class="plate-title">${l.title}</h3>
+          <p>${l.desc}</p>
+          <a href="${l.url}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" data-track="shop_click" data-source="landscape_card">View in Shop →</a>
+        </div>
+      `;
+      landscapesContainer.appendChild(card);
+    });
+
+    // Pre-fill inquiry dropdown when clicking plate or standards CTAs
+    document.addEventListener("click", (e) => {
+      const prefillEl = e.target.closest("[data-prefill-work], [data-prefill-type]");
+      if (prefillEl) {
+        const work = prefillEl.getAttribute("data-prefill-work");
+        const type = prefillEl.getAttribute("data-prefill-type");
+        if (work) document.getElementById("work-interest").value = work;
+        if (type) document.getElementById("acq-pref").value = type;
+      }
+
+      const shopLink = e.target.closest("[data-track='shop_click']");
+      if (shopLink && typeof fbq === "function") {
+        fbq("trackCustom", "ShopOutboundClick", { source: shopLink.getAttribute("data-source") || "unknown" });
+      }
+    });
+
+    // UTM Campaign pass-through
+    const params = new URLSearchParams(window.location.search);
+    const campaign = params.get("utm_campaign") || "";
+    if (campaign) {
+      document.getElementById("utm-campaign").value = campaign;
+      if (campaign.toLowerCase().includes("izzy")) {
+        document.getElementById("work-interest").value = "X. One Last Walk With Izzy (Retiring Dec 31, 2026)";
+      }
+    }
+
+    // Inquiry submission handler with distinct Meta Lead event
+    document.getElementById("collector-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (typeof fbq === "function") {
+        fbq("track", "Lead", {
+          content_name: document.getElementById("work-interest").value,
+          content_category: document.getElementById("acq-pref").value
+        });
+      }
+      e.target.style.display = "none";
+      document.getElementById("form-success").style.display = "block";
+    });
+  </script>
+</body>
+</html>
