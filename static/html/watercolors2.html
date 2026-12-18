@@ -27,6 +27,12 @@
   </noscript>
   <!-- End Meta Pixel Code -->
 
+    <!-- Clarity Tracking Code -->
+    <script>
+        (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) }; t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i + "?ref=bwt"; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, "clarity", "script", "ldfottlkpq");
+    </script>
+    <!-- End Clarity Clarity Code -->
+
   <style>
     :root {
       --bg: #0f0e0d;
@@ -722,8 +728,10 @@
           Inquire directly via email or written message regarding the final available original (<em>I’m Sorry, It’s Cancer</em>) or retiring editions from the ten-work retrospective.
         </p>
 
-        <form id="collector-form">
+        <form id="collector-form" method="POST" action="https://formspree.io/f/mkjrybbv" data-track="form_submit" data-source="collector_inquiry">
           <input type="hidden" id="utm-campaign" name="utm_campaign" value="" />
+          <input type="hidden" id="ip-address" name="ip_address" value="" />
+          
           <div class="form-grid">
             <div class="form-group">
               <label for="full-name">Full Name *</label>
@@ -840,7 +848,7 @@
           <h3 class="plate-title">${p.title}</h3>
           <p class="plate-hook">${p.hook}</p>
           <div class="plate-actions">
-            <a href="${p.url}#acquire" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-track="shop_click" data-source="plate_card">Acquire Print</a>
+            <a href="${p.url}#acquire" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-track="shop_click" data-source="plate_card">${p.originalAvailable ? "Acquire Original" : "Acquire Print"}</a>
             <a href="${p.url}" class="btn btn-outline btn-sm" data-prefill-work="${p.id}" data-track="more_click" data-prefill-type="Read More About This Painting">Learn More</a>
           </div>
         </div>
@@ -935,43 +943,160 @@
       landscapesContainer.appendChild(card);
     });
 
-    // Pre-fill inquiry dropdown when clicking plate or standards CTAs
+    // Centralized Meta Pixel tracking
+    const trackCustom = (eventName, data = {}) => {
+      if (typeof fbq === "function") fbq("trackCustom", eventName, data);
+    };
+
+    // Track every meaningful link/button click and pre-fill inquiry selections
     document.addEventListener("click", (e) => {
+      const clickable = e.target.closest("a, button");
+      if (clickable) {
+        const href = clickable.getAttribute("href") || "";
+        const label = (clickable.textContent || "").trim().replace(/\s+/g, " ");
+        trackCustom("LinkClick", {
+          label,
+          href,
+          source: clickable.getAttribute("data-source") || clickable.closest("section")?.id || "page",
+          track_type: clickable.getAttribute("data-track") || "link"
+        });
+      }
+
       const prefillEl = e.target.closest("[data-prefill-work], [data-prefill-type]");
       if (prefillEl) {
         const work = prefillEl.getAttribute("data-prefill-work");
         const type = prefillEl.getAttribute("data-prefill-type");
         if (work) document.getElementById("work-interest").value = work;
         if (type) document.getElementById("acq-pref").value = type;
+        trackCustom("InquiryPreFill", {
+          work: work || "",
+          acquisition_type: type || "",
+          source: prefillEl.getAttribute("data-source") || "plate_or_standards"
+        });
       }
 
       const shopLink = e.target.closest("[data-track='shop_click']");
-      if (shopLink && typeof fbq === "function") {
-        fbq("trackCustom", "ShopOutboundClick", { source: shopLink.getAttribute("data-source") || "unknown" });
+      if (shopLink) {
+        const source = shopLink.getAttribute("data-source") || "unknown";
+        trackCustom("ShopOutboundClick", { source });
+        trackCustom("InitiateCheckout", { content_name: source });
+      }
+
+      const internalLink = clickable?.matches('a[href^="#"]');
+      if (internalLink) {
+        trackCustom("SectionNavigation", {
+          destination: clickable.getAttribute("href"),
+          label
+        });
       }
     });
+
+    // Track inquiry field engagement once per field
+    const inquiryForm = document.getElementById("collector-form");
+    const trackedFields = new Set();
+    inquiryForm.querySelectorAll("input, select, textarea").forEach((field) => {
+      field.addEventListener("focus", () => {
+        if (!trackedFields.has(field.id || field.name)) {
+          trackedFields.add(field.id || field.name);
+          trackCustom("InquiryFieldStarted", { field: field.id || field.name });
+        }
+      });
+      field.addEventListener("change", () => {
+        trackCustom("InquiryFieldChanged", {
+          field: field.id || field.name,
+          value: field.value
+        });
+      });
+    });
+
+    // Track users reaching major sections
+    if ("IntersectionObserver" in window) {
+      const viewedSections = new Set();
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.35 && !viewedSections.has(entry.target.id || entry.target.className)) {
+            const key = entry.target.id || entry.target.className;
+            viewedSections.add(key);
+            trackCustom("SectionView", {
+              section: key,
+              source: "scroll"
+            });
+          }
+        });
+      }, { threshold: [0.35] });
+      document.querySelectorAll("section[id], .hero").forEach((section) => sectionObserver.observe(section));
+    }
 
     // UTM Campaign pass-through
     const params = new URLSearchParams(window.location.search);
     const campaign = params.get("utm_campaign") || "";
     if (campaign) {
       document.getElementById("utm-campaign").value = campaign;
+      trackCustom("CampaignLanding", { campaign });
       if (campaign.toLowerCase().includes("izzy")) {
         document.getElementById("work-interest").value = "X. One Last Walk With Izzy (Retiring Dec 31, 2026)";
+        trackCustom("IzzyCampaignMatch", { campaign });
       }
     }
 
-    // Inquiry submission handler with distinct Meta Lead event
-    document.getElementById("collector-form").addEventListener("submit", (e) => {
+    // Collect the visitor IP for the collector inquiry.
+    const collectVisitorIp = () => fetch("https://api.ipify.org?format=json")
+      .then((response) => {
+        if (!response.ok) throw new Error("IP lookup failed");
+        return response.json();
+      })
+      .then((data) => {
+        if (data.ip) document.getElementById("ip-address").value = data.ip;
+      })
+      .catch(() => {
+        trackCustom("VisitorIpLookupFailed", {});
+      });
+
+    collectVisitorIp();
+
+    // Track inquiry submission attempts and successful Meta Lead events
+    inquiryForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (typeof fbq === "function") {
-        fbq("track", "Lead", {
-          content_name: document.getElementById("work-interest").value,
-          content_category: document.getElementById("acq-pref").value
+      const work = document.getElementById("work-interest").value;
+      const acquisitionType = document.getElementById("acq-pref").value;
+      trackCustom("InquirySubmitAttempt", {
+        work,
+        acquisition_type: acquisitionType
+      });
+
+      if (!document.getElementById("ip-address").value) await collectVisitorIp();
+
+      const form = e.currentTarget;
+      const submitButton = form.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { "Accept": "application/json" }
         });
+        if (!response.ok) throw new Error("Form submission failed");
+
+        trackCustom("InquirySubmitSuccess", {
+          work,
+          acquisition_type: acquisitionType
+        });
+        trackCustom("Lead", {
+          content_name: work,
+          content_category: acquisitionType
+        });
+
+        form.style.display = "none";
+        document.getElementById("form-success").style.display = "block";
+      } catch (error) {
+        submitButton.disabled = false;
+        trackCustom("InquirySubmitFailed", {
+          work,
+          acquisition_type: acquisitionType
+        });
+        alert("Sorry, your inquiry could not be submitted. Please try again.");
       }
-      e.target.style.display = "none";
-      document.getElementById("form-success").style.display = "block";
     });
   </script>
 </body>
