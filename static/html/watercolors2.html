@@ -56,7 +56,7 @@
 
   <!-- Microsoft Ads (UET) — Replace with the UET Tag ID (BAT-XXXXXXXX) from Microsoft Advertising. -->
   <script>
-    window.MICROSOFT_ADS_ID = "BAT-XXXXXXXXXX";
+    window.MICROSOFT_ADS_ID = "343213407";
     window.uetq = window.uetq || [];
 
     if (window.MICROSOFT_ADS_ID && window.MICROSOFT_ADS_ID !== "BAT-XXXXXXXXXX") {
@@ -114,91 +114,27 @@
     });
   </script>
 
-  <!-- ChatGPT / AI Referral Attribution Tracking -->
+  <!-- ChatGPT Pixel -->
   <script>
-    (function () {
-      const params = new URLSearchParams(window.location.search);
-      const referrer = document.referrer || "";
-      const fromChatGPT = /(^|\.)(chatgpt\.com|openai\.com)$/i.test(
-        (() => { try { return new URL(referrer).hostname; } catch (_) { return ""; } })()
-      ) || params.get("utm_source")?.toLowerCase() === "chatgpt"
-        || params.get("utm_medium")?.toLowerCase() === "chatgpt"
-        || params.get("utm_source")?.toLowerCase() === "chatgpt_ads";
-
-      if (!fromChatGPT) return;
-
-      const campaign = params.get("utm_campaign") || "chatgpt_traffic";
-      const source = params.get("utm_source") || "chatgpt";
-      const attribution = {
-        channel: "chatgpt",
-        source,
-        medium: params.get("utm_medium") || "referral",
-        campaign,
-        referrer
+    (function (w, d, s, u) {
+      if (w.oaiq) return;
+      var q = function () {
+        q.q.push(arguments);
       };
+      q.q = [];
+      w.oaiq = q;
+      var js = d.createElement(s);
+      js.async = true;
+      js.src = u;
+      var f = d.getElementsByTagName(s)[0];
+      f.parentNode.insertBefore(js, f);
+    })(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
 
-      try { sessionStorage.setItem("chatgpt_attribution", JSON.stringify(attribution)); } catch (_) {}
-
-      window.CHATGPT_ATTRIBUTION = attribution;
-
-      document.addEventListener("DOMContentLoaded", function () {
-        const form = document.getElementById("collector-form");
-        if (form && !document.getElementById("chatgpt-attribution")) {
-          const input = document.createElement("input");
-          input.type = "hidden";
-          input.id = "chatgpt-attribution";
-          input.name = "chatgpt_attribution";
-          input.value = JSON.stringify(attribution);
-          form.appendChild(input);
-        }
-
-        if (typeof fbq === "function") {
-          fbq("trackCustom", "ChatGPTTraffic", attribution);
-        }
-        if (typeof gtag === "function" && window.GOOGLE_ADS_ID !== "AW-XXXXXXXXXX") {
-          gtag("event", "chatgpt_referral", attribution);
-        }
-        if (typeof trackMicrosoftAds === "function") {
-          trackMicrosoftAds("chatgpt_referral", attribution);
-        }
-        if (typeof trackRedditAds === "function") {
-          trackRedditAds("ChatGPTReferral", attribution);
-        }
-      });
-
-      document.addEventListener("click", function (event) {
-        const target = event.target.closest("[data-track='shop_click']");
-        if (!target) return;
-
-        if (typeof fbq === "function") {
-          fbq("trackCustom", "ChatGPTShopClick", {
-            source: target.getAttribute("data-source") || "unknown",
-            campaign
-          });
-        }
-        if (typeof gtag === "function" && window.GOOGLE_ADS_ID !== "AW-XXXXXXXXXX") {
-          gtag("event", "chatgpt_shop_click", {
-            event_category: "ecommerce",
-            event_label: target.getAttribute("data-source") || "unknown",
-            campaign
-          });
-        }
-        if (typeof trackMicrosoftAds === "function") {
-          trackMicrosoftAds("chatgpt_shop_click", {
-            event_category: "ecommerce",
-            event_label: target.getAttribute("data-source") || "unknown"
-          });
-        }
-        if (typeof trackRedditAds === "function") {
-          trackRedditAds("ChatGPTShopClick", {
-            campaign,
-            source: target.getAttribute("data-source") || "unknown"
-          });
-        }
-      });
-    })();
+    oaiq("init", {
+      pixelId: "9n42YTk19dRr8Lpq9ovSvR",
+    });
   </script>
-  <!-- End ChatGPT / AI Referral Attribution Tracking -->
+  <!-- End ChatGPT Pixel -->
 
   <!-- Meta Pixel Code -->
   <script>
