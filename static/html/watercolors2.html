@@ -13,6 +13,193 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap"
     rel="stylesheet" />
 
+  <!-- Google Ads (gtag.js) — Replace with the Google Ads account ID (AW-XXXXXXXXXX) from your Google Ads account. -->
+  <script>
+    window.GOOGLE_ADS_ID = "AW-XXXXXXXXXX";
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+
+    gtag('js', new Date());
+    if (window.GOOGLE_ADS_ID && window.GOOGLE_ADS_ID !== "AW-XXXXXXXXXX") {
+      gtag('config', window.GOOGLE_ADS_ID, { 'send_page_view': true });
+    }
+
+    // Track Google Ads-compatible actions once the real account ID is configured.
+    document.addEventListener('click', function (event) {
+      if (window.GOOGLE_ADS_ID === "AW-XXXXXXXXXX") return;
+
+      const shopLink = event.target.closest("[data-track='shop_click']");
+      if (shopLink) {
+        gtag('event', 'begin_checkout', {
+          event_category: 'ecommerce',
+          event_label: shopLink.getAttribute('data-source') || 'shop_link',
+          transport_type: 'beacon'
+        });
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const inquiryForm = document.getElementById('collector-form');
+      if (!inquiryForm) return;
+
+      inquiryForm.addEventListener('submit', function () {
+        if (window.GOOGLE_ADS_ID === "AW-XXXXXXXXXX") return;
+        gtag('event', 'generate_lead', {
+          event_category: 'collector_inquiry',
+          event_label: document.getElementById('work-interest')?.value || 'general_inquiry',
+          transport_type: 'beacon'
+        });
+      });
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-XXXXXXXXXX"></script>
+
+  <!-- Microsoft Ads (UET) — Replace with the UET Tag ID (BAT-XXXXXXXX) from Microsoft Advertising. -->
+  <script>
+    window.MICROSOFT_ADS_ID = "BAT-XXXXXXXXXX";
+    window.uetq = window.uetq || [];
+
+    if (window.MICROSOFT_ADS_ID && window.MICROSOFT_ADS_ID !== "BAT-XXXXXXXXXX") {
+      (function (w, d, t, r, u) {
+        var f, n, i;
+        w[u] = w[u] || [];
+        f = function () {
+          var o = { ti: w.MICROSOFT_ADS_ID };
+          o.q = w[u];
+          w[u] = new UET(o);
+          w[u].push("pageLoad");
+        };
+        n = d.createElement(t);
+        n.src = r;
+        n.async = 1;
+        n.onload = n.onreadystatechange = function () {
+          var s = this.readyState;
+          if (!s || s === "loaded" || s === "complete") {
+            f();
+            n.onload = n.onreadystatechange = null;
+          }
+        };
+        i = d.getElementsByTagName(t)[0];
+        i.parentNode.insertBefore(n, i);
+      })(window, document, "script", "https://bat.bing.com/bat.js", "uetq");
+    }
+
+    window.trackMicrosoftAds = function (eventName, parameters) {
+      if (window.MICROSOFT_ADS_ID === "BAT-XXXXXXXXXX") return;
+      window.uetq.push("event", eventName, parameters || {});
+    };
+
+    document.addEventListener("click", function (event) {
+      if (window.MICROSOFT_ADS_ID === "BAT-XXXXXXXXXX") return;
+
+      const shopLink = event.target.closest("[data-track='shop_click']");
+      if (shopLink) {
+        trackMicrosoftAds("begin_checkout", {
+          event_category: "ecommerce",
+          event_label: shopLink.getAttribute("data-source") || "shop_link"
+        });
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const inquiryForm = document.getElementById("collector-form");
+      if (!inquiryForm) return;
+
+      inquiryForm.addEventListener("submit", function () {
+        trackMicrosoftAds("generate_lead", {
+          event_category: "collector_inquiry",
+          event_label: document.getElementById("work-interest")?.value || "general_inquiry"
+        });
+      });
+    });
+  </script>
+
+  <!-- ChatGPT / AI Referral Attribution Tracking -->
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const referrer = document.referrer || "";
+      const fromChatGPT = /(^|\.)(chatgpt\.com|openai\.com)$/i.test(
+        (() => { try { return new URL(referrer).hostname; } catch (_) { return ""; } })()
+      ) || params.get("utm_source")?.toLowerCase() === "chatgpt"
+        || params.get("utm_medium")?.toLowerCase() === "chatgpt"
+        || params.get("utm_source")?.toLowerCase() === "chatgpt_ads";
+
+      if (!fromChatGPT) return;
+
+      const campaign = params.get("utm_campaign") || "chatgpt_traffic";
+      const source = params.get("utm_source") || "chatgpt";
+      const attribution = {
+        channel: "chatgpt",
+        source,
+        medium: params.get("utm_medium") || "referral",
+        campaign,
+        referrer
+      };
+
+      try { sessionStorage.setItem("chatgpt_attribution", JSON.stringify(attribution)); } catch (_) {}
+
+      window.CHATGPT_ATTRIBUTION = attribution;
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("collector-form");
+        if (form && !document.getElementById("chatgpt-attribution")) {
+          const input = document.createElement("input");
+          input.type = "hidden";
+          input.id = "chatgpt-attribution";
+          input.name = "chatgpt_attribution";
+          input.value = JSON.stringify(attribution);
+          form.appendChild(input);
+        }
+
+        if (typeof fbq === "function") {
+          fbq("trackCustom", "ChatGPTTraffic", attribution);
+        }
+        if (typeof gtag === "function" && window.GOOGLE_ADS_ID !== "AW-XXXXXXXXXX") {
+          gtag("event", "chatgpt_referral", attribution);
+        }
+        if (typeof trackMicrosoftAds === "function") {
+          trackMicrosoftAds("chatgpt_referral", attribution);
+        }
+        if (typeof trackRedditAds === "function") {
+          trackRedditAds("ChatGPTReferral", attribution);
+        }
+      });
+
+      document.addEventListener("click", function (event) {
+        const target = event.target.closest("[data-track='shop_click']");
+        if (!target) return;
+
+        if (typeof fbq === "function") {
+          fbq("trackCustom", "ChatGPTShopClick", {
+            source: target.getAttribute("data-source") || "unknown",
+            campaign
+          });
+        }
+        if (typeof gtag === "function" && window.GOOGLE_ADS_ID !== "AW-XXXXXXXXXX") {
+          gtag("event", "chatgpt_shop_click", {
+            event_category: "ecommerce",
+            event_label: target.getAttribute("data-source") || "unknown",
+            campaign
+          });
+        }
+        if (typeof trackMicrosoftAds === "function") {
+          trackMicrosoftAds("chatgpt_shop_click", {
+            event_category: "ecommerce",
+            event_label: target.getAttribute("data-source") || "unknown"
+          });
+        }
+        if (typeof trackRedditAds === "function") {
+          trackRedditAds("ChatGPTShopClick", {
+            campaign,
+            source: target.getAttribute("data-source") || "unknown"
+          });
+        }
+      });
+    })();
+  </script>
+  <!-- End ChatGPT / AI Referral Attribution Tracking -->
+
   <!-- Meta Pixel Code -->
   <script>
     !function (f, b, e, v, n, t, s) {
@@ -40,6 +227,34 @@
     (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) }; t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i + "?ref=bwt"; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, "clarity", "script", "ldfottlkpq");
   </script>
   <!-- End Clarity Clarity Code -->
+
+  <!-- Reddit Ads Pixel — Replace with your Reddit Pixel ID (RDT-XXXXXXXX) from Ads Manager. -->
+  <script>
+    window.REDDIT_ADS_ID = "RDT-XXXXXXXX";
+
+    !function (w, d) {
+      if (!w.rdt) {
+        var p = w.rdt = function () { p.send ? p.send.apply(p, arguments) : p.callQueue.push(arguments) };
+        p.callQueue = [];
+        var t = d.createElement("script");
+        t.src = "https://www.redditstatic.com/ads/pixel.js";
+        t.async = true;
+        var s = d.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(t, s);
+      }
+    }(window, document);
+
+    window.trackRedditAds = function (eventName, parameters) {
+      if (window.REDDIT_ADS_ID === "RDT-XXXXXXXX" || typeof rdt !== "function") return;
+      rdt("track", eventName, parameters || {});
+    };
+
+    if (window.REDDIT_ADS_ID && window.REDDIT_ADS_ID !== "RDT-XXXXXXXX") {
+      rdt("init", window.REDDIT_ADS_ID);
+      rdt("track", "PageVisit");
+    }
+  </script>
+  <!-- End Reddit Ads Pixel -->
 
   <style>
     :root {
