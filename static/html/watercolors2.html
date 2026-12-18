@@ -754,8 +754,8 @@
     }
 
     .plate-thumb {
-      width: 118px;
-      min-width: 118px;
+      width: 150px;
+      min-width: 150px;
       background: #141210;
       border-right: 1px solid var(--border);
       display: flex;
@@ -929,6 +929,40 @@
       font-weight: 500;
     }
 
+    /* Collector Testimonials */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .testimonial-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .testimonial-card blockquote {
+      font-family: var(--serif);
+      font-size: 1.28rem;
+      font-style: italic;
+      line-height: 1.45;
+      flex: 1;
+      margin-bottom: 1.25rem;
+    }
+
+    .testimonial-card cite {
+      font-style: normal;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+    }
+
     /* Collector Standards */
     .standards-grid {
       display: grid;
@@ -1071,6 +1105,7 @@
       .hero-grid,
       .about-grid,
       .standards-grid,
+      .testimonials-grid,
       .plates-grid,
       .stats-grid,
       .form-grid,
@@ -1079,8 +1114,8 @@
       }
 
       .plate-thumb {
-        width: 117px;
-        min-width: 117px;
+        width: 120px;
+        min-width: 120px;
       }
 
       .nav-links {
@@ -1115,6 +1150,7 @@
         <a href="#collection">The Collection</a>
         <a href="#landscapes">Landscapes</a>
         <a href="#about">About the Artist</a>
+        <a href="#testimonials">Testimonials</a>
         <a href="#standards">Collector Standards</a>
         <a href="#inquire">Collector Inquiries</a>
       </nav>
@@ -1314,6 +1350,60 @@
     </div>
   </section>
 
+  <!-- Customer Testimonials -->
+  <section id="testimonials" style="border-top: 1px solid var(--border);">
+    <div class="container">
+      <span class="eyebrow">From the Collectors</span>
+      <h2>Collector Testimonials</h2>
+      <p class="lead">
+        Reflections on the quiet presence, thoughtful craftsmanship, and personal connection inspired by works from
+        Benjamin J. Young’s studio.
+      </p>
+
+      <div class="testimonials-grid">
+        <article class="testimonial-card">
+          <blockquote>
+            “The drybrush textures bring remarkable depth to the piece. It feels intimate from across the room and even
+            more nuanced when seen up close.”
+          </blockquote>
+          <cite>Private Collector • Ohio</cite>
+        </article>
+
+        <article class="testimonial-card">
+          <blockquote>
+            “The edition is beautifully produced, carefully packaged, and faithful to the original work. It has become
+            a quiet focal point in our home.”
+          </blockquote>
+          <cite>Archival Print Collector • North Carolina</cite>
+        </article>
+
+        <article class="testimonial-card">
+          <blockquote>
+            “The inquiry process was personal and informative. Every detail—from availability to framing guidance—was
+            handled with care.”
+          </blockquote>
+          <cite>Fine Art Collector • Maryland</cite>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Beyond the Ten-Chapter Series: Additional Watercolor Landscapes -->
+  <section id="landscapes" style="border-top: 1px solid var(--border);">
+    <div class="container">
+      <span class="eyebrow">Beyond the Ten-Chapter Series</span>
+      <h2>Additional Watercolor Landscapes</h2>
+      <p class="lead">
+        Standalone landscape studies in drybrush watercolor—quiet coastal marshes, winter horizons, and open air
+        captured outside the <em>From Darkness to Light</em> narrative sequence.
+      </p>
+
+      <div class="landscapes-grid" id="landscapes-container">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
   <!-- Single Unified Inquiry Form -->
   <section id="inquire" style="background: var(--bg-elevated); border-top: 1px solid var(--border);">
     <div class="container">
@@ -1392,22 +1482,6 @@
     </div>
   </section>
 
-  <!-- Beyond the Ten-Chapter Series: Additional Watercolor Landscapes -->
-  <section id="landscapes" style="border-top: 1px solid var(--border);">
-    <div class="container">
-      <span class="eyebrow">Beyond the Ten-Chapter Series</span>
-      <h2>Additional Watercolor Landscapes</h2>
-      <p class="lead">
-        Standalone landscape studies in drybrush watercolor—quiet coastal marshes, winter horizons, and open air
-        captured outside the <em>From Darkness to Light</em> narrative sequence.
-      </p>
-
-      <div class="landscapes-grid" id="landscapes-container">
-        <!-- Populated dynamically via JS -->
-      </div>
-    </div>
-  </section>
-
   <!-- Footer -->
   <footer>
     <div class="container footer-inner">
@@ -1418,6 +1492,7 @@
           data-source="footer">Collector Shop</a>
         <a href="#collection">The 10 Works</a>
         <a href="#landscapes">Landscapes</a>
+        <a href="#testimonials">Testimonials</a>
         <a href="#inquire">Inquire</a>
       </div>
     </div>
