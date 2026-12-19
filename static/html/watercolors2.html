@@ -1683,6 +1683,24 @@
     // Track once when the visitor scrolls past each page-depth threshold.
     const scrollThresholds = [10, 20, 50, 80];
     const trackedScrollThresholds = new Set();
+    let visitorScroll20 = false;
+    let visitorScroll80 = false;
+    let visitorTime30 = false;
+    let visitorTime120 = false;
+    let trackedQualityVisitor = false;
+    let trackedStrongVisitor = false;
+
+    const trackQualifiedVisitor = () => {
+      if (!trackedQualityVisitor && visitorScroll20 && visitorTime30) {
+        trackedQualityVisitor = true;
+        trackCustom("QualityVisitor", {});
+      }
+      if (!trackedStrongVisitor && visitorScroll80 && visitorTime120) {
+        trackedStrongVisitor = true;
+        trackCustom("StrongVisitor", {});
+      }
+    };
+
     window.addEventListener("scroll", () => {
       if (trackedScrollThresholds.size === scrollThresholds.length) return;
 
@@ -1695,6 +1713,10 @@
           trackCustom(`Scroll${threshold}Percent`, { percent: threshold });
         }
       });
+
+      visitorScroll20 = trackedScrollThresholds.has(20);
+      visitorScroll80 = trackedScrollThresholds.has(80);
+      trackQualifiedVisitor();
     }, { passive: true });
 
     // Track when the visitor stays on the page for each dwell threshold.
@@ -1710,6 +1732,9 @@
     dwellThresholds.forEach(({ milliseconds, seconds, name }) => {
       window.setTimeout(() => {
         trackCustom(name, { seconds });
+        if (seconds === 30) visitorTime30 = true;
+        if (seconds === 120) visitorTime120 = true;
+        trackQualifiedVisitor();
       }, milliseconds);
     });
 
