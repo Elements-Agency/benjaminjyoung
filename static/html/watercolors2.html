@@ -13,136 +13,6 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap"
     rel="stylesheet" />
 
-  <script async src="https://www.googletagmanager.com/gtm.js?id=G-LKWC4KDVH8"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
-
-  <!-- Google Ads (gtag.js) — Replace with the Google Ads account ID (AW-XXXXXXXXXX) from your Google Ads account. -->
-  <script>
-    window.GOOGLE_ADS_ID = "AW-XXXXXXXXXX";
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-
-    gtag('js', new Date());
-    if (window.GOOGLE_ADS_ID && window.GOOGLE_ADS_ID !== "AW-XXXXXXXXXX") {
-      gtag('config', window.GOOGLE_ADS_ID, { 'send_page_view': true });
-    }
-
-    // Track Google Ads-compatible actions once the real account ID is configured.
-    document.addEventListener('click', function (event) {
-      if (window.GOOGLE_ADS_ID === "AW-XXXXXXXXXX") return;
-
-      const shopLink = event.target.closest("[data-track='shop_click']");
-      if (shopLink) {
-        gtag('event', 'begin_checkout', {
-          event_category: 'ecommerce',
-          event_label: shopLink.getAttribute('data-source') || 'shop_link',
-          transport_type: 'beacon'
-        });
-      }
-    });
-
-    document.addEventListener('DOMContentLoaded', function () {
-      const inquiryForm = document.getElementById('collector-form');
-      if (!inquiryForm) return;
-
-      inquiryForm.addEventListener('submit', function () {
-        if (window.GOOGLE_ADS_ID === "AW-XXXXXXXXXX") return;
-        gtag('event', 'generate_lead', {
-          event_category: 'collector_inquiry',
-          event_label: document.getElementById('work-interest')?.value || 'general_inquiry',
-          transport_type: 'beacon'
-        });
-      });
-    });
-  </script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-XXXXXXXXXX"></script>
-
-  <!-- Microsoft Ads (UET) — Replace with the UET Tag ID (BAT-XXXXXXXX) from Microsoft Advertising. -->
-  <script>
-    window.MICROSOFT_ADS_ID = "343213407";
-    window.uetq = window.uetq || [];
-
-    if (window.MICROSOFT_ADS_ID && window.MICROSOFT_ADS_ID !== "BAT-XXXXXXXXXX") {
-      (function (w, d, t, r, u) {
-        var f, n, i;
-        w[u] = w[u] || [];
-        f = function () {
-          var o = { ti: w.MICROSOFT_ADS_ID };
-          o.q = w[u];
-          w[u] = new UET(o);
-          w[u].push("pageLoad");
-        };
-        n = d.createElement(t);
-        n.src = r;
-        n.async = 1;
-        n.onload = n.onreadystatechange = function () {
-          var s = this.readyState;
-          if (!s || s === "loaded" || s === "complete") {
-            f();
-            n.onload = n.onreadystatechange = null;
-          }
-        };
-        i = d.getElementsByTagName(t)[0];
-        i.parentNode.insertBefore(n, i);
-      })(window, document, "script", "https://bat.bing.com/bat.js", "uetq");
-    }
-
-    window.trackMicrosoftAds = function (eventName, parameters) {
-      if (window.MICROSOFT_ADS_ID === "BAT-XXXXXXXXXX") return;
-      window.uetq.push("event", eventName, parameters || {});
-    };
-
-    document.addEventListener("click", function (event) {
-      if (window.MICROSOFT_ADS_ID === "BAT-XXXXXXXXXX") return;
-
-      const shopLink = event.target.closest("[data-track='shop_click']");
-      if (shopLink) {
-        trackMicrosoftAds("begin_checkout", {
-          event_category: "ecommerce",
-          event_label: shopLink.getAttribute("data-source") || "shop_link"
-        });
-      }
-    });
-
-    document.addEventListener("DOMContentLoaded", function () {
-      const inquiryForm = document.getElementById("collector-form");
-      if (!inquiryForm) return;
-
-      inquiryForm.addEventListener("submit", function () {
-        trackMicrosoftAds("generate_lead", {
-          event_category: "collector_inquiry",
-          event_label: document.getElementById("work-interest")?.value || "general_inquiry"
-        });
-      });
-    });
-  </script>
-
-  <!-- ChatGPT Pixel -->
-  <script>
-    (function (w, d, s, u) {
-      if (w.oaiq) return;
-      var q = function () {
-        q.q.push(arguments);
-      };
-      q.q = [];
-      w.oaiq = q;
-      var js = d.createElement(s);
-      js.async = true;
-      js.src = u;
-      var f = d.getElementsByTagName(s)[0];
-      f.parentNode.insertBefore(js, f);
-    })(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
-
-    oaiq("init", {
-      pixelId: "9n42YTk19dRr8Lpq9ovSvR",
-    });
-  </script>
-  <!-- End ChatGPT Pixel -->
-
   <!-- Meta Pixel Code -->
   <script>
     !function (f, b, e, v, n, t, s) {
@@ -164,6 +34,13 @@
       src="https://www.facebook.com/tr?id=61556301758002&ev=PageView&noscript=1" alt="" />
   </noscript>
   <!-- End Meta Pixel Code -->
+
+  <script async src="https://www.googletagmanager.com/gtm.js?id=G-LKWC4KDVH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
 
   <!-- Clarity Tracking Code -->
   <script>
@@ -1571,7 +1448,10 @@
 
     // Centralized Meta Pixel tracking
     const trackCustom = (eventName, data = {}) => {
-      if (typeof fbq === "function") fbq("trackCustom", eventName, data);
+      if (typeof fbq === "function") {
+        console.log(`Meta Pixel Track: ${eventName}`, data);
+        fbq("trackCustom", eventName, data);
+      }
     };
 
     // Track every meaningful link/button click and pre-fill inquiry selections
@@ -1580,12 +1460,7 @@
       if (clickable) {
         const href = clickable.getAttribute("href") || "";
         const label = (clickable.textContent || "").trim().replace(/\s+/g, " ");
-        trackCustom("LinkClick", {
-          label,
-          href,
-          source: clickable.getAttribute("data-source") || clickable.closest("section")?.id || "page",
-          track_type: clickable.getAttribute("data-track") || "link"
-        });
+        trackCustom("LinkClick");
       }
 
       const prefillEl = e.target.closest("[data-prefill-work], [data-prefill-type]");
@@ -1594,26 +1469,13 @@
         const type = prefillEl.getAttribute("data-prefill-type");
         if (work) document.getElementById("work-interest").value = work;
         if (type) document.getElementById("acq-pref").value = type;
-        trackCustom("InquiryPreFill", {
-          work: work || "",
-          acquisition_type: type || "",
-          source: prefillEl.getAttribute("data-source") || "plate_or_standards"
-        });
+        trackCustom("InquiryPreFill");
       }
 
       const shopLink = e.target.closest("[data-track='shop_click']");
       if (shopLink) {
         const source = shopLink.getAttribute("data-source") || "unknown";
-        trackCustom("ShopOutboundClick", { source });
-        trackCustom("InitiateCheckout", { content_name: source });
-      }
-
-      const internalLink = clickable?.matches('a[href^="#"]');
-      if (internalLink) {
-        trackCustom("SectionNavigation", {
-          destination: clickable.getAttribute("href"),
-          label
-        });
+        trackCustom("ShopOutboundClick");
       }
     });
 
@@ -1624,14 +1486,8 @@
       field.addEventListener("focus", () => {
         if (!trackedFields.has(field.id || field.name)) {
           trackedFields.add(field.id || field.name);
-          trackCustom("InquiryFieldStarted", { field: field.id || field.name });
+          trackCustom("InquiryFieldStarted");
         }
-      });
-      field.addEventListener("change", () => {
-        trackCustom("InquiryFieldChanged", {
-          field: field.id || field.name,
-          value: field.value
-        });
       });
     });
 
@@ -1643,26 +1499,11 @@
           if (entry.isIntersecting && entry.intersectionRatio >= 0.35 && !viewedSections.has(entry.target.id || entry.target.className)) {
             const key = entry.target.id || entry.target.className;
             viewedSections.add(key);
-            trackCustom("SectionView", {
-              section: key,
-              source: "scroll"
-            });
+            trackCustom("SectionView");
           }
         });
       }, { threshold: [0.35] });
       document.querySelectorAll("section[id], .hero").forEach((section) => sectionObserver.observe(section));
-    }
-
-    // UTM Campaign pass-through
-    const params = new URLSearchParams(window.location.search);
-    const campaign = params.get("utm_campaign") || "";
-    if (campaign) {
-      document.getElementById("utm-campaign").value = campaign;
-      trackCustom("CampaignLanding", { campaign });
-      if (campaign.toLowerCase().includes("izzy")) {
-        document.getElementById("work-interest").value = "X. One Last Walk With Izzy (Retiring Dec 31, 2026)";
-        trackCustom("IzzyCampaignMatch", { campaign });
-      }
     }
 
     // Collect the visitor IP for the collector inquiry.
@@ -1673,9 +1514,6 @@
       })
       .then((data) => {
         if (data.ip) document.getElementById("ip-address").value = data.ip;
-      })
-      .catch(() => {
-        trackCustom("VisitorIpLookupFailed", {});
       });
 
     collectVisitorIp();
@@ -1693,11 +1531,11 @@
     const trackQualifiedVisitor = () => {
       if (!trackedQualityVisitor && visitorScroll20 && visitorTime30) {
         trackedQualityVisitor = true;
-        trackCustom("QualityVisitor", {});
+        trackCustom("QualityVisitor");
       }
       if (!trackedStrongVisitor && visitorScroll80 && visitorTime120) {
         trackedStrongVisitor = true;
-        trackCustom("StrongVisitor", {});
+        trackCustom("StrongVisitor");
       }
     };
 
@@ -1710,7 +1548,7 @@
       scrollThresholds.forEach((threshold) => {
         if (!trackedScrollThresholds.has(threshold) && scrollPercentage >= threshold) {
           trackedScrollThresholds.add(threshold);
-          trackCustom(`Scroll${threshold}Percent`, { percent: threshold });
+          trackCustom(`Scroll${threshold}Percent`);
         }
       });
 
@@ -1731,7 +1569,7 @@
 
     dwellThresholds.forEach(({ milliseconds, seconds, name }) => {
       window.setTimeout(() => {
-        trackCustom(name, { seconds });
+        trackCustom(name;
         if (seconds === 30) visitorTime30 = true;
         if (seconds === 120) visitorTime120 = true;
         trackQualifiedVisitor();
@@ -1743,10 +1581,6 @@
       e.preventDefault();
       const work = document.getElementById("work-interest").value;
       const acquisitionType = document.getElementById("acq-pref").value;
-      trackCustom("InquirySubmitAttempt", {
-        work,
-        acquisition_type: acquisitionType
-      });
 
       if (!document.getElementById("ip-address").value) await collectVisitorIp();
 
@@ -1762,23 +1596,13 @@
         });
         if (!response.ok) throw new Error("Form submission failed");
 
-        trackCustom("InquirySubmitSuccess", {
-          work,
-          acquisition_type: acquisitionType
-        });
-        trackCustom("Lead", {
-          content_name: work,
-          content_category: acquisitionType
-        });
+        trackCustom("InquirySubmit");
+        trackCustom("Lead");
 
         form.style.display = "none";
         document.getElementById("form-success").style.display = "block";
       } catch (error) {
         submitButton.disabled = false;
-        trackCustom("InquirySubmitFailed", {
-          work,
-          acquisition_type: acquisitionType
-        });
         alert("Sorry, your inquiry could not be submitted. Please try again.");
       }
     });
