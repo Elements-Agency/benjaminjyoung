@@ -1569,7 +1569,7 @@
 
     dwellThresholds.forEach(({ milliseconds, seconds, name }) => {
       window.setTimeout(() => {
-        trackCustom(name;
+        trackCustom(name);
         if (seconds === 30) visitorTime30 = true;
         if (seconds === 120) visitorTime120 = true;
         trackQualifiedVisitor();
