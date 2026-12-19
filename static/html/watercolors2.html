@@ -1680,6 +1680,23 @@
 
     collectVisitorIp();
 
+    // Track once when the visitor scrolls past each page-depth threshold.
+    const scrollThresholds = [10, 20, 50, 80];
+    const trackedScrollThresholds = new Set();
+    window.addEventListener("scroll", () => {
+      if (trackedScrollThresholds.size === scrollThresholds.length) return;
+
+      const pageHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercentage = pageHeight > 0 ? (window.scrollY / pageHeight) * 100 : 0;
+
+      scrollThresholds.forEach((threshold) => {
+        if (!trackedScrollThresholds.has(threshold) && scrollPercentage >= threshold) {
+          trackedScrollThresholds.add(threshold);
+          trackCustom(`Scroll${threshold}Percent`, { percent: threshold });
+        }
+      });
+    }, { passive: true });
+
     // Track inquiry submission attempts and successful Meta Lead events
     inquiryForm.addEventListener("submit", async (e) => {
       e.preventDefault();
