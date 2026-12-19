@@ -1450,7 +1450,7 @@
     const trackCustom = (eventName, data = {}) => {
       if (typeof fbq === "function") {
         console.log(`Meta Pixel Track: ${eventName}`, data);
-        fbq("trackCustom", eventName, data);
+        fbq("trackCustom", eventName);
       }
     };
 
