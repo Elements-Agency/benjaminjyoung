@@ -351,7 +351,7 @@
                                                     fbq('track', 'AddToCart', {
                                                         content_ids: [product.id],
                                                         content_type: 'product',
-                                                        value: product.selectedVariant.price.amount,
+                                                        value: Number(product.selectedVariant.price.amount),
                                                         currency: product.selectedVariant.price.currencyCode
                                                     });
                                                     oaiq(
@@ -364,7 +364,7 @@
                                                     gtag('event', 'add_to_cart', {
                                                         'event_category': 'ecommerce',
                                                         'event_label': '{{ .Title }}',
-                                                        'value': product.selectedVariant.price.amount
+                                                        'value': Number(product.selectedVariant.price.amount)
                                                     });
                                                     trackLikely();
                                                 }
@@ -378,7 +378,7 @@
                                                     fbq('track', 'InitiateCheckout', {
                                                         content_ids: [product.id],
                                                         content_type: 'product',
-                                                        value: product.selectedVariant.price.amount,
+                                                        value: Number(product.selectedVariant.price.amount),
                                                         currency: product.selectedVariant.price.currencyCode
                                                     });
                                                     oaiq(
@@ -391,7 +391,7 @@
                                                     gtag('event', 'begin_checkout', {
                                                         'event_category': 'ecommerce',
                                                         'event_label': '{{ .Title }}',
-                                                        'value': product.selectedVariant.price.amount
+                                                        'value': Number(product.selectedVariant.price.amount)
                                                     });
                                                     trackLikely();
                                                 }
