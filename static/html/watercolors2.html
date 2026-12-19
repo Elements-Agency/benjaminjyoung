@@ -1697,6 +1697,22 @@
       });
     }, { passive: true });
 
+    // Track when the visitor stays on the page for each dwell threshold.
+    const dwellThresholds = [
+      { milliseconds: 5000, seconds: 5, name: "TimeOnPage5Seconds" },
+      { milliseconds: 15000, seconds: 15, name: "TimeOnPage15Seconds" },
+      { milliseconds: 30000, seconds: 30, name: "TimeOnPage30Seconds" },
+      { milliseconds: 60000, seconds: 60, name: "TimeOnPage1Minute" },
+      { milliseconds: 120000, seconds: 120, name: "TimeOnPage2Minutes" },
+      { milliseconds: 300000, seconds: 300, name: "TimeOnPage5Minutes" }
+    ];
+
+    dwellThresholds.forEach(({ milliseconds, seconds, name }) => {
+      window.setTimeout(() => {
+        trackCustom(name, { seconds });
+      }, milliseconds);
+    });
+
     // Track inquiry submission attempts and successful Meta Lead events
     inquiryForm.addEventListener("submit", async (e) => {
       e.preventDefault();
