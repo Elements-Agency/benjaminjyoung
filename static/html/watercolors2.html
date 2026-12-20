@@ -33,12 +33,14 @@
       src="https://www.facebook.com/tr?id=786160320198316&ev=PageView&noscript=1" /></noscript>
   <!-- End Meta Pixel Code -->
 
+  <!-- Google Pixel Code -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=G-LKWC4KDVH8"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
   </script>
+  <!-- End Google Pixel Code -->
 
   <!-- Clarity Tracking Code -->
   <script>
@@ -1501,8 +1503,12 @@
     // Centralized Meta Pixel tracking
     const trackCustom = (eventName, data = {}) => {
       if (typeof fbq === "function") {
-        console.log(`Meta Pixel Track: ${eventName}`, data);
+        console.log(`Pixel Track: ${eventName}`, data);
+
+        gtag('event', eventName, {});
+
         fbq("trackCustom", eventName);
+
         rdt('track', 'Custom', { customEventName: eventName });
 
         window.uetq = window.uetq || [];
