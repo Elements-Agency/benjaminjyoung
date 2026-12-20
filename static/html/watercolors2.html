@@ -1597,7 +1597,7 @@
     const scrollThresholds = [10, 20, 50, 80];
     const trackedScrollThresholds = new Set();
     let visitorScroll20 = false;
-    let visitorScroll80 = false;
+    let visitorScroll50 = false;
     let visitorTime30 = false;
     let visitorTime120 = false;
     let trackedQualityVisitor = false;
@@ -1608,7 +1608,7 @@
         trackedQualityVisitor = true;
         trackCustom("QualityVisitor");
       }
-      if (!trackedStrongVisitor && visitorScroll80 && visitorTime120) {
+      if (!trackedStrongVisitor && visitorScroll50 && visitorTime120) {
         trackedStrongVisitor = true;
         trackCustom("StrongVisitor");
       }
@@ -1628,7 +1628,7 @@
       });
 
       visitorScroll20 = trackedScrollThresholds.has(20);
-      visitorScroll80 = trackedScrollThresholds.has(80);
+      visitorScroll50 = trackedScrollThresholds.has(50);
       trackQualifiedVisitor();
     }, { passive: true });
 
