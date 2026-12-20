@@ -26,19 +26,17 @@
       s.parentNode.insertBefore(t, s)
     }(window, document, 'script',
       'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '61556301758002');
+    fbq('init', '786160320198316');
     fbq('track', 'PageView');
   </script>
-  <noscript>
-    <img height="1" width="1" style="display:none"
-      src="https://www.facebook.com/tr?id=61556301758002&ev=PageView&noscript=1" alt="" />
-  </noscript>
+  <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=786160320198316&ev=PageView&noscript=1" /></noscript>
   <!-- End Meta Pixel Code -->
 
   <script async src="https://www.googletagmanager.com/gtm.js?id=G-LKWC4KDVH8"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
   </script>
 
@@ -127,6 +125,7 @@
         transform: translateY(22px);
         filter: blur(4px);
       }
+
       to {
         opacity: 1;
         transform: translateY(0);
@@ -140,6 +139,7 @@
         transform: scale(1.025);
         filter: saturate(0.75);
       }
+
       to {
         opacity: 1;
         transform: scale(1);
@@ -148,11 +148,16 @@
     }
 
     @keyframes quietLine {
-      from { transform: scaleX(0); }
-      to { transform: scaleX(1); }
+      from {
+        transform: scaleX(0);
+      }
+
+      to {
+        transform: scaleX(1);
+      }
     }
 
-    .hero-grid > div,
+    .hero-grid>div,
     .hero-callout,
     .announcement-bar {
       animation: luxuryReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -194,16 +199,54 @@
       animation: luxuryReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .plate-card:nth-child(1), .landscape-card:nth-child(1), .stat-card:nth-child(1) { animation-delay: 0.08s; }
-    .plate-card:nth-child(2), .landscape-card:nth-child(2), .stat-card:nth-child(2) { animation-delay: 0.16s; }
-    .plate-card:nth-child(3), .landscape-card:nth-child(3), .stat-card:nth-child(3) { animation-delay: 0.24s; }
-    .plate-card:nth-child(4), .landscape-card:nth-child(4) { animation-delay: 0.32s; }
-    .plate-card:nth-child(5), .landscape-card:nth-child(5) { animation-delay: 0.40s; }
-    .plate-card:nth-child(6), .landscape-card:nth-child(6) { animation-delay: 0.48s; }
-    .plate-card:nth-child(7) { animation-delay: 0.56s; }
-    .plate-card:nth-child(8) { animation-delay: 0.64s; }
-    .plate-card:nth-child(9) { animation-delay: 0.72s; }
-    .plate-card:nth-child(10) { animation-delay: 0.80s; }
+    .plate-card:nth-child(1),
+    .landscape-card:nth-child(1),
+    .stat-card:nth-child(1) {
+      animation-delay: 0.08s;
+    }
+
+    .plate-card:nth-child(2),
+    .landscape-card:nth-child(2),
+    .stat-card:nth-child(2) {
+      animation-delay: 0.16s;
+    }
+
+    .plate-card:nth-child(3),
+    .landscape-card:nth-child(3),
+    .stat-card:nth-child(3) {
+      animation-delay: 0.24s;
+    }
+
+    .plate-card:nth-child(4),
+    .landscape-card:nth-child(4) {
+      animation-delay: 0.32s;
+    }
+
+    .plate-card:nth-child(5),
+    .landscape-card:nth-child(5) {
+      animation-delay: 0.40s;
+    }
+
+    .plate-card:nth-child(6),
+    .landscape-card:nth-child(6) {
+      animation-delay: 0.48s;
+    }
+
+    .plate-card:nth-child(7) {
+      animation-delay: 0.56s;
+    }
+
+    .plate-card:nth-child(8) {
+      animation-delay: 0.64s;
+    }
+
+    .plate-card:nth-child(9) {
+      animation-delay: 0.72s;
+    }
+
+    .plate-card:nth-child(10) {
+      animation-delay: 0.80s;
+    }
 
     .plate-thumb img,
     .landscape-thumb img {
@@ -1063,7 +1106,8 @@
       </div>
 
       <div style="text-align:center; margin-top:2.5rem;">
-        <a href="/story" class="btn btn-outline" data-track="story_click" data-source="collection_cta">View More of the Story →</a>
+        <a href="/story" class="btn btn-outline" data-track="story_click" data-source="collection_cta">View More of the
+          Story →</a>
       </div>
     </div>
   </section>
@@ -1075,7 +1119,7 @@
 
       <div class="studio-quote">
         <img src="/images/ben.jpg" alt="Benjamin J. Young">
-        
+
         <span class="eyebrow">Studio Archive • Ohio, USA</span>
         <blockquote>
           “I have used my painting as a way of healing, meditation, and reflection. My hope is that these quiet, honest
