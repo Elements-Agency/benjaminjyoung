@@ -78,6 +78,10 @@
   <script>(function (w, d, t, u, o) { w[u] = w[u] || [], o.ts = (new Date).getTime(); var n = d.createElement(t); n.src = "https://bat.bing.net/bat.js?ti=" + o.ti + ("uetq" != u ? "&q=" + u : ""), n.async = 1, n.onload = n.onreadystatechange = function () { var s = this.readyState; s && "loaded" !== s && "complete" !== s || (o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad"), n.onload = n.onreadystatechange = null) }; var i = d.getElementsByTagName(t)[0]; i.parentNode.insertBefore(n, i); })(window, document, "script", "uetq", { ti: "343213407", enableAutoSpaTracking: true });</script>
   <!-- End Bing UET Tag -->
 
+  <!-- ChatGPT Pixel-->
+  <script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"9n42YTk19dRr8Lpq9ovSvR",debug:true});</script>
+  <!-- End ChatGPT Pixel -->
+
   <style>
     :root {
       --bg: #0f0e0d;
@@ -1500,8 +1504,16 @@
         console.log(`Meta Pixel Track: ${eventName}`, data);
         fbq("trackCustom", eventName);
         rdt('track', 'Custom', { customEventName: eventName });
+
         window.uetq = window.uetq || [];
 	      window.uetq.push('event', eventName, {});
+
+        oaiq(
+          "measure",
+          "custom",
+          { type: "custom" },
+          { custom_event_name: eventName }
+        );
       }
     };
 
