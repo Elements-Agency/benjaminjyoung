@@ -1551,6 +1551,12 @@
       if (shopLink) {
         const source = shopLink.getAttribute("data-source") || "unknown";
         trackCustom("ShopOutboundClick");
+        if (trackedQualityVisitor) {
+          trackCustom("QualityVisitorOutboundClick");
+        }
+        if (trackedStrongVisitor) {
+          trackCustom("StrongVisitorOutboundClick");
+        }
       }
     });
 
