@@ -1505,6 +1505,12 @@
         const href = clickable.getAttribute("href") || "";
         const label = (clickable.textContent || "").trim().replace(/\s+/g, " ");
         trackCustom("LinkClick");
+        if (trackedQualityVisitor) {
+          trackCustom("QualityVisitorClick");
+        }
+        if (trackedStrongVisitor) {
+          trackCustom("StrongVisitorClick");
+        }
       }
 
       const prefillEl = e.target.closest("[data-prefill-work], [data-prefill-type]");
