@@ -1052,8 +1052,10 @@
 
       <aside class="hero-callout">
         <div class="hero-callout-preview">
-          <img src="/images/one-last-walk-with-izzy.jpg" alt="One Last Walk With Izzy by Benjamin J. Young"
+          <a href="/story/one-last-walk-with-izzy" target="_blank" data-track="more_click" data-source="hero_izzy_callout">
+            <img src="/images/one-last-walk-with-izzy.jpg" alt="One Last Walk With Izzy by Benjamin J. Young"
             loading="eager" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          </a>
           <div class="hero-callout-fallback" style="display:none;"><em>One Last Walk With Izzy</em><br /><span
               style="font-size:0.75rem; opacity:0.75;">Preview Image</span></div>
         </div>
@@ -1550,9 +1552,24 @@
       }
 
       const shopLink = e.target.closest("[data-track='shop_click']");
+      const moreLink = e.target.closest("[data-track='more_click']");
+
       if (shopLink) {
         const source = shopLink.getAttribute("data-source") || "unknown";
         trackCustom("ShopOutboundClick");
+        trackCustom("OutboundClick");
+        if (trackedQualityVisitor) {
+          trackCustom("QualityVisitorOutboundClick");
+        }
+        if (trackedStrongVisitor) {
+          trackCustom("StrongVisitorOutboundClick");
+        }
+      }
+
+      if (moreLink) {
+        const source = moreLink.getAttribute("data-source") || "unknown";
+        trackCustom("MoreOutboundClick");
+        trackCustom("OutboundClick");
         if (trackedQualityVisitor) {
           trackCustom("QualityVisitorOutboundClick");
         }
