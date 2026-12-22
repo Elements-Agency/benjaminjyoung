@@ -515,7 +515,7 @@
       justify-content: center;
     }
 
-    .hero-callout-preview img {
+    .hero-callout-preview img{
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -638,7 +638,7 @@
       position: relative;
     }
 
-    .plate-thumb img {
+    .plate-thumb img, .plate-thumb a {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -1394,7 +1394,9 @@
 
       card.innerHTML = `
         <div class="plate-thumb">
-            <img src="${p.img}" alt="${p.title} by Benjamin J. Young" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <a href="${p.url}" target="_blank" data-track="plate_click" data-source="plate_card">
+              <img src="${p.img}" alt="${p.title} by Benjamin J. Young" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            </a>
           <div class="plate-thumb-fallback" style="display:none;">${p.num}<br/><span style="font-size:0.7rem; opacity:0.75;">Preview</span></div>
         </div>
         <div class="plate-body">
@@ -1405,7 +1407,7 @@
           <h3 class="plate-title">${p.title}</h3>
           <p class="plate-hook">${p.hook}</p>
           <div class="plate-actions">
-            <a href="${p.url}#acquire" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-track="shop_click" data-source="plate_card">${p.originalAvailable ? "Acquire Original" : "Acquire Print"}</a>
+            <a href="${p.url}#acquire" target="_blank" class="btn btn-primary btn-sm" data-track="shop_click" data-source="plate_card">${p.originalAvailable ? "Acquire Original" : "Acquire Print"}</a>
             <a href="${p.url}" target="_blank" class="btn btn-outline btn-sm" data-prefill-work="${p.id}" data-track="more_click" data-prefill-type="Read More About This Painting">Learn More</a>
           </div>
         </div>
