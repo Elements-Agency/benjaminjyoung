@@ -25,7 +25,7 @@ mediums: [watercolor]
 materials: [paper]
 colors: [black, red, white]
 collections: [timeline, portraits]
-tags: [man, portrait, face, expression, gaze, indoors, dark]
+tags: [man, ben, cancer, portrait, face, expression, gaze, indoors, dark]
 
 tag: Bad news.
 

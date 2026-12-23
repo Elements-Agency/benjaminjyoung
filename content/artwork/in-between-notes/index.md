@@ -19,7 +19,7 @@ mediums: [egg tempera]
 materials: [acm panel]
 colors: [pink, gold, black]
 collections: [portraits]
-tags: [indoors, dolly parton, celebrity, stage, singing, microphone]
+tags: [indoors, dolly parton, celebrity, stage, singing, microphone, dolly]
 
 products:
     - shopify_id: 15444244529284

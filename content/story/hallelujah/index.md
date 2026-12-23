@@ -37,7 +37,7 @@ This painting is my own interpretation of that imagery, woven into the fabric of
 
 <!--more-->
 
-In the deepest shadows of PTSD after my fiancée’s death, I existed in a state of numbness, survival, and emotional suppression for six years, unable to truly feel. Pain and trauma were things Gertrude recognized immediately, having walked through her own, and she forced her way into my life when I was completely locked away. Under her gentle care, she tended to me, pointing out the ways my soul had been fractured and showing me what needed to be done to begin healing. Through her intimate, grounding, and fiercely compassionate presence, I began to feel again, accessing emotions I thought were gone forever.
+In the deepest shadows of PTSD after my fiancée’s death, I existed in a state of numbness, survival, and emotional suppression for six years, unable to truly feel. Pain and trauma were things [Gertrude](/tags/gertrude) recognized immediately, having walked through her own, and she forced her way into my life when I was completely locked away. Under her gentle care, she tended to me, pointing out the ways my soul had been fractured and showing me what needed to be done to begin healing. Through her intimate, grounding, and fiercely compassionate presence, I began to feel again, accessing emotions I thought were gone forever.
 
 Intimacy between us felt unshakable at first, but like the song’s verse, the story eventually turned. Trust proved fragile, and my own lack of courage to speak my truth led to a sudden, painful reversal. Instead of care, distance grew between us, and the bond we shared was ultimately pierced by betrayal. Now, this painting sits in that exact duality—the way love can be both the hands that free you and the hands that bind you.
 
