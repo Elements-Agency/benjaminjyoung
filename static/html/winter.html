@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colors of Winter — Fine Art Print Collection | Benjamin J. Young</title>
+    <meta name="description" content="Small-scale narrative watercolor studies exploring the quiet tones, weathered textures, and still light of winter. Archival giclée reproductions by Benjamin J. Young.">
+
+    <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Inter (Clean Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gallery: {
+                            bg: '#FAF9F6',        // Warm off-white gallery paper
+                            card: '#FFFFFF',      // Crisp white card surface
+                            tint: '#F2EFE9',      // Soft tinted newsletter/feature surface
+                            border: '#E5E2DC',    // Soft muted gray border
+                            charcoal: '#1E2226',  // Deep charcoal typography
+                            slate: '#4A6274',     // Muted slate blue primary accent
+                            'slate-dark': '#394D5C',
+                            ochre: '#8C5A3C',     // Warm rust/ochre secondary accent
+                            muted: '#5D6368',     // Secondary body text
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtle gallery transitions */
+        .art-card-image {
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .art-card:hover .art-card-image {
+            transform: scale(1.025);
+        }
+    </style>
+</head>
+<body class="bg-gallery-bg text-gallery-charcoal font-sans antialiased selection:bg-gallery-slate selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- 1. MINIMAL STICKY HEADER                                              -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-50 bg-gallery-bg/95 backdrop-blur-md border-b border-gallery-border">
+        <div class="max-w-6xl mx-auto px-6 sm:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Mark -->
+            <a href="https://benjaminjyoung.com" class="font-serif text-2xl sm:text-[1.7rem] font-medium tracking-tight text-gallery-charcoal hover:text-gallery-slate transition-colors">
+                Benjamin J. Young
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm tracking-wide">
+                <a href="#collection" class="text-gallery-muted hover:text-gallery-charcoal transition-colors">The Collection</a>
+                <a href="#details" class="text-gallery-muted hover:text-gallery-charcoal transition-colors">Print Details</a>
+                <a href="/sign-up" target="_blank" class="text-gallery-muted hover:text-gallery-charcoal transition-colors">Join the List</a>
+                <a href="https://shop.benjaminjyoung.com" target="_blank"
+                   class="px-4 py-2 rounded-md border border-gallery-slate text-gallery-slate hover:bg-gallery-slate hover:text-white transition-all font-medium">
+                    Shop All
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-md text-gallery-charcoal hover:bg-gallery-tint transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-gallery-bg border-b border-gallery-border px-6 py-4 space-y-3 text-sm">
+            <a href="#collection" class="block py-2 text-gallery-muted hover:text-gallery-charcoal">The Collection</a>
+            <a href="#details" class="block py-2 text-gallery-muted hover:text-gallery-charcoal">Print Details</a>
+            <a href="/sign-up" target="_blank" class="block py-2 text-gallery-muted hover:text-gallery-charcoal">Join the List</a>
+            <a href="https://shop.benjaminjyoung.com" target="_blank" class="block py-2 font-medium text-gallery-slate">Shop All →</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ================================================================= -->
+        <!-- 2. HERO SECTION                                                   -->
+        <!-- ================================================================= -->
+        <section class="max-w-4xl mx-auto px-6 sm:px-8 pt-16 pb-16 sm:pt-24 sm:pb-24 text-center">
+            <p class="text-xs sm:text-sm uppercase tracking-[0.22em] text-gallery-ochre font-medium mb-4">
+                Ongoing Watercolor Series
+            </p>
+            <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-normal tracking-tight text-gallery-charcoal leading-[1.08] mb-6">
+                Colors of Winter
+            </h1>
+            <p class="font-serif italic text-xl sm:text-2xl text-gallery-slate max-w-2xl mx-auto leading-relaxed mb-8">
+                Small watercolor studies of the quiet season—captured in muted earth tones, weathered blue, and stark winter light.
+            </p>
+            <p class="text-base sm:text-[1.05rem] text-gallery-muted max-w-2xl mx-auto leading-relaxed mb-10 font-light">
+                Most people think of winter as a monochrome world of white and gray. Look closer, and the season is full of quiet color: the oxidized rust of a tin barn roof, the deep Prussian blue of a thawing creek, the ochre bark of birch trees pushing through a drift, and the warm umber shadows stretching across frozen pasture.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+                <a href="#collection"
+                   class="w-full sm:w-auto px-8 py-3.5 rounded-md bg-gallery-slate text-white text-sm font-medium tracking-wide hover:bg-gallery-slate-dark transition-colors shadow-sm">
+                    Browse the Current Works
+                </a>
+                <a href="#details"
+                   class="w-full sm:w-auto px-4 py-2 text-sm text-gallery-charcoal hover:text-gallery-ochre border-b border-gallery-border hover:border-gallery-ochre transition-colors">
+                    Print &amp; Shipping Specs
+                </a>
+            </div>
+
+            <!-- Subtle Credibility Bar -->
+            <p class="mt-10 pt-8 border-t border-gallery-border/70 text-xs sm:text-[0.8rem] tracking-wide text-gallery-muted max-w-3xl mx-auto leading-relaxed">
+                Nearly 1,200 prints collected across 20+ countries &bull; Printed with archival inks on 200 GSM museum-grade matte paper &bull; Exhibited at the Sprintfield Museum Of Art, Massillon Museum, American Watercolor Society, &amp; Ohio Watercolor Society
+            </p>
+        </section>
+
+        <!-- Subtle Divider -->
+        <div class="max-w-6xl mx-auto px-6 sm:px-8">
+            <div class="border-t border-gallery-border"></div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- 3. EXPANDABLE COLLECTION GRID                                     -->
+        <!-- ================================================================= -->
+        <section id="collection" class="max-w-6xl mx-auto px-6 sm:px-8 py-20 sm:py-24">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+                <div>
+                    <p class="text-xs uppercase tracking-[0.2em] text-gallery-muted mb-2">Series Gallery</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-gallery-charcoal">
+                        Current Studies in the Series
+                    </h2>
+                </div>
+                <p class="text-sm text-gallery-muted">
+                    Showing 4 works &middot; Archival matte reproductions
+                </p>
+            </div>
+
+            <!--
+            ===================================================================
+            HOW TO ADD A NEW PAINTING TO THIS COLLECTION:
+            1. Duplicate any <article class="art-card ..."> block below.
+            2. Update the <img> src, alt text, title, description, and Shop link.
+            3. Place the new <article> right before the "More Studies Coming Soon" card.
+            The 2-column CSS grid will automatically balance and wrap new rows.
+            ===================================================================
+            -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12">
+
+                <!-- Card 1: Barn Study -->
+                <article class="art-card group bg-gallery-card rounded-lg border border-gallery-border overflow-hidden flex flex-col justify-between shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.05)] transition-shadow duration-300">
+                    <div>
+                        <div class="aspect-[4/3] bg-gallery-tint overflow-hidden p-4 sm:p-6">
+                            <a href="https://shop.benjaminjyoung.com/products/winter-barn-giclee-reproduction" target="_blank">
+                                <img src="/images/winter-barn-i.jpg"
+                                    alt="Small watercolor painting of a weathered blue and white wooden barn in a snowy field"
+                                    onerror="this.onerror=null;this.src='https://placehold.co/800x600/F2EFE9/4A6274?text=Barn+Study';"
+                                    class="art-card-image w-full h-full object-contain rounded-sm shadow-sm">
+                            </a>
+                        </div>
+                        <div class="p-6 sm:p-8 pb-4">
+                            <div class="flex items-start justify-between gap-4 mb-3">
+                                <h3 class="font-serif text-2xl sm:text-[1.7rem] font-medium text-gallery-charcoal leading-tight">
+                                    Barn Study
+                                </h3>
+                            </div>
+                            <p class="text-sm sm:text-[0.95rem] text-gallery-muted leading-relaxed mb-5">
+                                A weathered barn standing watch over an empty field, where cold slate blue siding meets a warm, rusted roof and long winter shadows across the snow.
+                            </p>
+                            <div class="inline-block px-3 py-1 rounded-sm bg-gallery-tint text-xs font-medium text-gallery-charcoal tracking-wide">
+                                5&times;7&Prime; / 8&times;10&Prime; Archival Print &bull; From $20
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-4 border-t border-gallery-border/60 flex flex-wrap items-center justify-between gap-3">
+                        <span class="text-xs uppercase tracking-wider text-gallery-muted">
+                            Archival Giclée Print &bull; Unframed
+                        </span>
+                        <a href="https://shop.benjaminjyoung.com/products/winter-barn-giclee-reproduction" target="_blank"
+                           class="inline-flex items-center text-sm font-medium text-gallery-slate hover:text-gallery-ochre transition-colors">
+                            Select Size &amp; Order Print <span class="ml-1.5 transition-transform group-hover:translate-x-1">&rarr;</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Card 2: Birch Study -->
+                <article class="art-card group bg-gallery-card rounded-lg border border-gallery-border overflow-hidden flex flex-col justify-between shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.05)] transition-shadow duration-300">
+                    <div>
+                        <a href="https://shop.benjaminjyoung.com/products/winter-birch-giclee-reproduction" target="_blank">
+                            <div class="aspect-[4/3] bg-gallery-tint overflow-hidden p-4 sm:p-6">
+                                <img src="/images/winter-birch-i.jpg"
+                                     alt="Small watercolor painting of two birch trees rising from a patch of bare earth in the snow"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/800x600/F2EFE9/4A6274?text=Birch+Study';"
+                                     class="art-card-image w-full h-full object-contain rounded-sm shadow-sm">
+                            </div>
+                        </a>
+                        <div class="p-6 sm:p-8 pb-4">
+                            <div class="flex items-start justify-between gap-4 mb-3">
+                                <h3 class="font-serif text-2xl sm:text-[1.7rem] font-medium text-gallery-charcoal leading-tight">
+                                    Birch Tree Study
+                                </h3>
+                            </div>
+                            <p class="text-sm sm:text-[0.95rem] text-gallery-muted leading-relaxed mb-5">
+                                Twin birch trunks emerging from a small thaw of bare earth, their pale bark and dark knots echoed against a misty treeline and soft, cool snow.
+                            </p>
+                            <div class="inline-block px-3 py-1 rounded-sm bg-gallery-tint text-xs font-medium text-gallery-charcoal tracking-wide">
+                                5&times;7&Prime; / 8&times;10&Prime; Archival Print &bull; From $20
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-4 border-t border-gallery-border/60 flex flex-wrap items-center justify-between gap-3">
+                        <span class="text-xs uppercase tracking-wider text-gallery-muted">
+                            Archival Giclée Print &bull; Unframed
+                        </span>
+                        <a href="https://shop.benjaminjyoung.com/products/winter-birch-giclee-reproduction" target="_blank"
+                           class="inline-flex items-center text-sm font-medium text-gallery-slate hover:text-gallery-ochre transition-colors">
+                            Select Size &amp; Order Print <span class="ml-1.5 transition-transform group-hover:translate-x-1">&rarr;</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Card 3: Pasture Study -->
+                <article class="art-card group bg-gallery-card rounded-lg border border-gallery-border overflow-hidden flex flex-col justify-between shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.05)] transition-shadow duration-300">
+                    <div>
+                        <a href="https://shop.benjaminjyoung.com/products/winter-pasture-giclee-reproduction" target="_blank">
+                            <div class="aspect-[4/3] bg-gallery-tint overflow-hidden p-4 sm:p-6">
+                                <img src="/images/winter-pasture-i.jpg"
+                                     alt="Small watercolor painting of a dark cow standing in a snowy pasture beside a blue creek"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/800x600/F2EFE9/4A6274?text=Pasture+Study';"
+                                     class="art-card-image w-full h-full object-contain rounded-sm shadow-sm">
+                            </div>
+                        </a>
+                        <div class="p-6 sm:p-8 pb-4">
+                            <div class="flex items-start justify-between gap-4 mb-3">
+                                <h3 class="font-serif text-2xl sm:text-[1.7rem] font-medium text-gallery-charcoal leading-tight">
+                                    Cow Pasture Study
+                                </h3>
+                            </div>
+                            <p class="text-sm sm:text-[0.95rem] text-gallery-muted leading-relaxed mb-5">
+                                A solitary cow standing in quiet stillness across a frosted pasture, anchored by the stark contrast of its dark coat and the deep blue curve of the open creek behind it.
+                            </p>
+                            <div class="inline-block px-3 py-1 rounded-sm bg-gallery-tint text-xs font-medium text-gallery-charcoal tracking-wide">
+                                5&times;7&Prime; / 8&times;10&Prime; Archival Print &bull; From $20
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-4 border-t border-gallery-border/60 flex flex-wrap items-center justify-between gap-3">
+                        <span class="text-xs uppercase tracking-wider text-gallery-muted">
+                            Archival Giclée Print &bull; Unframed
+                        </span>
+                        <a href="https://shop.benjaminjyoung.com/products/winter-pasture-giclee-reproduction" target="_blank"
+                           class="inline-flex items-center text-sm font-medium text-gallery-slate hover:text-gallery-ochre transition-colors">
+                            Select Size &amp; Order Print <span class="ml-1.5 transition-transform group-hover:translate-x-1">&rarr;</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Card 4: Winter Mountain I -->
+                <article class="art-card group bg-gallery-card rounded-lg border border-gallery-border overflow-hidden flex flex-col justify-between shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.05)] transition-shadow duration-300">
+                    <div>
+                        <a href="https://shop.benjaminjyoung.com/products/winter-mountain-giclee-limited-reproduction" target="_blank">
+                            <div class="aspect-[4/3] bg-gallery-tint overflow-hidden p-4 sm:p-6">
+                                <img src="/images/winter-mountain-i.jpg"
+                                     alt="Small watercolor painting of a snow-dusted mountain peak under a muted winter sky"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/800x600/F2EFE9/4A6274?text=Winter+Mountain+I';"
+                                     class="art-card-image w-full h-full object-contain rounded-sm shadow-sm">
+                            </div>
+                        </a>
+                        <div class="p-6 sm:p-8 pb-4">
+                            <div class="flex items-start justify-between gap-4 mb-3">
+                                <h3 class="font-serif text-2xl sm:text-[1.7rem] font-medium text-gallery-charcoal leading-tight">
+                                    Mountain Study
+                                </h3>
+                            </div>
+                            <p class="text-sm sm:text-[0.95rem] text-gallery-muted leading-relaxed mb-5">
+                                Sweeping slopes of snow and exposed dark rock rising into a heavy, overcast sky, balanced by bare winter brush along the ridge below.
+                            </p>
+                            <div class="inline-block px-3 py-1 rounded-sm bg-gallery-tint text-xs font-medium text-gallery-charcoal tracking-wide">
+                                5&times;7&Prime; / 8&times;10&Prime; Archival Print &bull; From $20
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-4 border-t border-gallery-border/60 flex flex-wrap items-center justify-between gap-3">
+                        <span class="text-xs uppercase tracking-wider text-gallery-muted">
+                            Archival Giclée Print &bull; Unframed
+                        </span>
+                        <a href="https://shop.benjaminjyoung.com/products/winter-mountain-giclee-limited-reproduction" target="_blank"
+                           class="inline-flex items-center text-sm font-medium text-gallery-slate hover:text-gallery-ochre transition-colors">
+                            Select Size &amp; Order Print <span class="ml-1.5 transition-transform group-hover:translate-x-1">&rarr;</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Full-Width "Complete the Set" Bundle Callout Card -->
+                <!--<div class="md:col-span-2 bg-gallery-card border border-gallery-slate/30 rounded-lg p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8 shadow-[0_4px_20px_rgba(74,98,116,0.06)]">
+                    <div class="text-center md:text-left max-w-2xl">
+                        <p class="text-xs uppercase tracking-[0.2em] text-gallery-ochre font-medium mb-2">
+                            Collector Set Offer
+                        </p>
+                        <h3 class="font-serif text-3xl sm:text-[2.1rem] font-normal text-gallery-charcoal mb-3">
+                            Collect the Full Set of 4 &mdash; Save 15%
+                        </h3>
+                        <p class="text-sm sm:text-[0.95rem] text-gallery-muted leading-relaxed">
+                            These four small studies were painted in the same quiet palette to sit side by side. Pair all four together as a cohesive winter wall grouping in a hallway, reading nook, or living space and save 15% off individual print pricing.
+                        </p>
+                    </div>
+                    <div class="shrink-0 w-full md:w-auto text-center">
+                        <a href="https://shop.benjaminjyoung.com" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center w-full md:w-auto px-7 py-3.5 rounded-md bg-gallery-slate text-white text-sm font-medium tracking-wide hover:bg-gallery-slate-dark transition-colors shadow-sm whitespace-nowrap">
+                            Shop the 4-Print Set &rarr;
+                        </a>
+                    </div>
+                </div>-->
+
+                <!-- Full-Width Expandable "Growing Collection" Placeholder Card -->
+                <div class="md:col-span-2 bg-gallery-bg border border-dashed border-gallery-border rounded-lg p-8 sm:p-12 text-center">
+                    <p class="text-xs uppercase tracking-[0.2em] text-gallery-ochre font-medium mb-2">
+                        An Evolving Body of Work
+                    </p>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-normal text-gallery-charcoal mb-3">
+                        More Studies Coming Soon
+                    </h3>
+                    <p class="text-sm sm:text-[0.95rem] text-gallery-muted max-w-xl mx-auto leading-relaxed mb-6">
+                        <em>Colors of Winter</em> is an ongoing collection. New small watercolor paintings are added here as they are completed in the studio. Join the newsletter below for early notice when the next painting is released.
+                    </p>
+                    <a href="/sign-up" target="_blank"
+                       class="inline-flex items-center text-sm font-medium text-gallery-slate hover:text-gallery-ochre border-b border-gallery-slate/40 hover:border-gallery-ochre pb-0.5 transition-colors">
+                        Get early notice of new releases &darr;
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Subtle Divider -->
+        <div class="max-w-6xl mx-auto px-6 sm:px-8">
+            <div class="border-t border-gallery-border"></div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- 4. PRINT & SHIPPING SPECIFICATIONS                                -->
+        <!-- ================================================================= -->
+        <section id="details" class="max-w-6xl mx-auto px-6 sm:px-8 py-20 sm:py-24">
+            <div class="max-w-2xl mb-14">
+                <p class="text-xs uppercase tracking-[0.2em] text-gallery-muted mb-2">Craft &amp; Care</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-normal text-gallery-charcoal mb-4">
+                    About Your Reproduction
+                </h2>
+                <p class="text-sm sm:text-base text-gallery-muted leading-relaxed font-light">
+                    Every print in the <em>Colors of Winter</em> collection is faithfully reproduced from the original watercolor study so you can live with the quiet detail and texture of the work at an accessible size.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+                <!-- Spec 1: Museum-Grade Paper -->
+                <div class="space-y-3">
+                    <div class="w-10 h-10 rounded-md bg-gallery-tint flex items-center justify-center text-gallery-slate">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-gallery-charcoal">Museum-Grade Paper</h3>
+                    <p class="text-sm text-gallery-muted leading-relaxed">
+                        Printed on 200 GSM acid-free, archival matte fine art paper that captures the soft washes and subtle grain of the original.
+                    </p>
+                </div>
+
+                <!-- Spec 2: Archival Inks -->
+                <div class="space-y-3">
+                    <div class="w-10 h-10 rounded-md bg-gallery-tint flex items-center justify-center text-gallery-slate">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-gallery-charcoal">Archival Inks</h3>
+                    <p class="text-sm text-gallery-muted leading-relaxed">
+                        Produced with rich, fade-resistant archival inks designed to hold their tonal depth for decades. <span class="italic">(Originals are watercolor on 100% cotton rag paper; reproductions are giclée prints.)</span>
+                    </p>
+                </div>
+
+                <!-- Spec 3: Protective Packaging -->
+                <div class="space-y-3">
+                    <div class="w-10 h-10 rounded-md bg-gallery-tint flex items-center justify-center text-gallery-slate">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-gallery-charcoal">Protective Packaging</h3>
+                    <p class="text-sm text-gallery-muted leading-relaxed">
+                        Each unframed print is placed in a protective plastic sleeve and rolled inside a heavy-duty mailing tube for safe delivery.
+                    </p>
+                </div>
+
+                <!-- Spec 4: Easy to Frame -->
+                <div class="space-y-3">
+                    <div class="w-10 h-10 rounded-md bg-gallery-tint flex items-center justify-center text-gallery-slate">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm4 4h8v6H8V9z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-gallery-charcoal">Easy to Frame</h3>
+                    <p class="text-sm text-gallery-muted leading-relaxed">
+                        Sized for standard off-the-shelf frames and mats. Includes access to <em>The Art Collector’s Framing &amp; Display Guide</em> when you join the studio list.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Safe Arrival Guarantee -->
+            <div class="mt-12 bg-gallery-card border border-gallery-border rounded-lg p-6 sm:p-8 flex flex-col sm:flex-row items-start gap-5">
+                <div class="w-11 h-11 shrink-0 rounded-md bg-gallery-tint flex items-center justify-center text-gallery-ochre">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-medium text-gallery-charcoal mb-2">Safe Arrival Guarantee</h3>
+                    <p class="text-sm sm:text-[0.95rem] text-gallery-muted leading-relaxed">
+                        Every unframed print is placed in a protective plastic sleeve and rolled inside a heavy-duty mailing tube for safe transit. If your print arrives damaged in transit, simply send a quick photo and a replacement will be sent right away at no cost.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- 6. MINIMAL FOOTER                                                     -->
+    <!-- ===================================================================== -->
+    <footer class="border-t border-gallery-border bg-gallery-bg">
+        <div class="max-w-6xl mx-auto px-6 sm:px-8 py-12 flex flex-col md:flex-row items-center md:items-start justify-between gap-6 text-center md:text-left">
+            <div class="space-y-1.5">
+                <p class="text-sm text-gallery-charcoal font-medium">
+                    All original paintings created by Benjamin J. Young in Stark County, Ohio.
+                </p>
+                <p class="text-xs text-gallery-muted">
+                    Have questions about sizing, a specific piece, or pairing multiple prints together? Reach out anytime via email.
+                </p>
+            </div>
+
+            <div class="flex items-center space-x-6 text-sm">
+                <a href="https://benjaminjyoung.com" class="text-gallery-muted hover:text-gallery-charcoal transition-colors">
+                    benjaminjyoung.com
+                </a>
+                <a href="https://shop.benjaminjyoung.com" target="_blank" class="text-gallery-slate hover:text-gallery-ochre font-medium transition-colors">
+                    shop.benjaminjyoung.com
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript (Mobile Menu + Newsletter Feedback) -->
+    <script>
+        // Mobile navigation toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close mobile menu when a link is clicked
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+
+        // Newsletter form submission feedback (connect action URL to your ESP in production)
+        const newsletterForm = document.getElementById('newsletterForm');
+        const emailInput = document.getElementById('emailInput');
+        const newsletterConfirmation = document.getElementById('newsletterConfirmation');
+
+        if (newsletterForm && emailInput && newsletterConfirmation) {
+            newsletterForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                if (emailInput.value.trim() !== '') {
+                    newsletterForm.classList.add('hidden');
+                    newsletterConfirmation.classList.remove('hidden');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
