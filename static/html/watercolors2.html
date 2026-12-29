@@ -986,9 +986,21 @@
         grid-template-columns: 1fr;
       }
 
+      .plate-card.horizontal {
+        flex-direction: column;
+      }
+
+      .plate-card.horizontal .plate-thumb {
+        width: 100%;
+        min-width: 0;
+        aspect-ratio: 4 / 3;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
       .plate-thumb {
-        width: 120px;
-        min-width: 120px;
+        width: 150px;
+        min-width: 150px;
       }
 
       .nav-links {
@@ -1380,21 +1392,24 @@
     // Replace each `img` path below with your actual painting image URL/filename if needed
     const plates = [
       { id: "I. I'm Sorry, It's Cancer (Only Available Original)", num: "Plate I", title: "I'm Sorry, It's Cancer", status: "Original Available", badgeClass: "original-available", originalAvailable: true, img: "/images/im-sorry-its-cancer.jpg", hook: "The opening threshold of diagnosis—spare shadow and unblinking stillness rendered in drybrush watercolor.", url: "/story/im-sorry-its-cancer" },
-      { id: "II. Dying in a Snowfall (Print Only)", num: "Plate II", title: "Dying in a Snowfall", status: "Original Sold • Print Only", badgeClass: "", originalAvailable: false, img: "/images/dying-in-a-snowfall.jpg", hook: "Muted winter light and isolation, balancing cool mineral tones against fragile human endurance.", url: "/story/dying-in-a-snowfall" },
+      { id: "II. Dying in a Snowfall (Print Only)", num: "Plate II", title: "Dying in a Snowfall", status: "Original Sold • Print Only", badgeClass: "", originalAvailable: false, img: "/images/dying-in-a-snowfall.jpg", hook: "Muted winter light and isolation, balancing cool mineral tones against fragile human endurance.", url: "/story/dying-in-a-snowfall", horizontal: true },
       { id: "III. In The Dark (Print Only)", num: "Plate III", title: "In The Dark", status: "Original Sold • Print Only", badgeClass: "", originalAvailable: false, img: "/images/in-the-dark.jpg", hook: "A study in deep chiaroscuro where the tooth of 100% cotton rag carries the quiet tension of waiting.", url: "/story/in-the-dark" },
-      { id: "IV. Corporate Contempt (Print Only)", num: "Plate IV", title: "Corporate Contempt", status: "Original Sold • Print Only", badgeClass: "", originalAvailable: false, img: "/images/corporate-contempt.jpg", hook: "An unflinching look at the abrupt end of one chapter and the necessity of building a new life on paper.", url: "/story/corporate-contempt" },
+      { id: "IV. Corporate Contempt (Print Only)", num: "Plate IV", title: "Corporate Contempt", status: "Original Sold • Print Only", badgeClass: "", originalAvailable: false, img: "/images/corporate-contempt.jpg", hook: "An unflinching look at the abrupt end of one chapter and the necessity of building a new life on paper.", url: "/story/corporate-contempt", horizontal: true },
       { id: "V. Circus Act (Print Only)", num: "Plate V", title: "Circus Act", status: "Original Sold • Print Only", badgeClass: "", originalAvailable: false, img: "/images/circus-act.jpg", hook: "Performance and vulnerability in restrained earth pigments—original placed in a private collection.", url: "/story/circus-act" },
-      { id: "VI. Howard's Hills (Print Only)", num: "Plate VI", title: "Howard's Hills", status: "Original Sold • Print Only", badgeClass: "", originalAvailable: false, img: "/images/howards-hills.jpg", hook: "A quiet study of rolling hills and the human figure in isolation—rendered with mineral pigments on 100% cotton rag.", url: "/story/howards-hills" },
+      { id: "VI. Howard's Hills (Print Only)", num: "Plate VI", title: "Howard's Hills", status: "Original Sold • Print Only", badgeClass: "", originalAvailable: false, img: "/images/howards-hills.jpg", hook: "A quiet study of rolling hills and the human figure in isolation—rendered with mineral pigments on 100% cotton rag.", url: "/story/howards-hills", horizontal: true },
       { id: "VII. Defeat (Print Only)", num: "Plate VII", title: "Defeat", status: "Original Sold • Print Only", badgeClass: "", originalAvailable: false, img: "/images/defeat.jpg", hook: "An unflinching look at exhaustion—stripping away ornament to honor the weight of starting over.", url: "/story/defeat" },
-      { id: "VIII. Coming Home (Print Only)", num: "Plate VIII", title: "Coming Home", status: "Original Sold • Print Only", badgeClass: "", originalAvailable: false, img: "/images/coming-home.jpg", hook: "Warmth returning at the edge of shadow, marking the slow turn from survival to living.", url: "/story/coming-home" },
+      { id: "VIII. Coming Home (Print Only)", num: "Plate VIII", title: "Coming Home", status: "Original Sold • Print Only", badgeClass: "", originalAvailable: false, img: "/images/coming-home.jpg", hook: "Warmth returning at the edge of shadow, marking the slow turn from survival to living.", url: "/story/coming-home", horizontal: true },
       { id: "IX. Okay Now (Print Only)", num: "Plate IX", title: "Okay Now", status: "Original Sold • Print Only", badgeClass: "", originalAvailable: false, img: "/images/okay-now.jpg", hook: "Quiet acceptance rendered with light drybrush layering and open paper highlights.", url: "/story/okay-now" },
-      { id: "X. One Last Walk With Izzy (Retiring Dec 31, 2026)", num: "Plate X", title: "One Last Walk With Izzy", status: "Sold • Retiring Dec 31", badgeClass: "retiring", originalAvailable: false, img: "/images/one-last-walk-with-izzy.jpg", hook: "The closing chapter of the retrospective. Limited-edition archival prints retire permanently on December 31, 2026.", url: "/story/one-last-walk-with-izzy" }
+      { id: "X. One Last Walk With Izzy (Retiring Dec 31, 2026)", num: "Plate X", title: "One Last Walk With Izzy", status: "Sold • Retiring Dec 31", badgeClass: "retiring", originalAvailable: false, img: "/images/one-last-walk-with-izzy.jpg", hook: "The closing chapter of the retrospective. Limited-edition archival prints retire permanently on December 31, 2026.", url: "/story/one-last-walk-with-izzy", horizontal: true }
     ];
 
     const container = document.getElementById("plates-container");
     plates.forEach((p) => {
       const card = document.createElement("article");
       card.className = "plate-card";
+      if (p.horizontal) {
+        card.classList.add("horizontal");
+      }
 
       card.innerHTML = `
         <div class="plate-thumb">
