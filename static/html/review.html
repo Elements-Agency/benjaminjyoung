@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Gift For You | Benjamin J. Young</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --surface: #141416;
+      --surface-elevated: #1b1b1e;
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(201, 169, 110, 0.45);
+      --text: #f3f1ed;
+      --text-muted: #a6a29a;
+      --accent: #c9a96e;
+      --accent-hover: #d8ba82;
+      --accent-text: #0b0b0c;
+      --error: #d97777;
+      --radius: 6px;
+      --max-width: 580px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 300;
+      line-height: 1.65;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 20px 48px;
+    }
+
+    .brand-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: var(--max-width);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 38px 34px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    @media (max-width: 520px) {
+      .card {
+        padding: 28px 20px;
+      }
+      .brand-name {
+        font-size: 1.5rem;
+      }
+    }
+
+    h1, h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      margin-bottom: 12px;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .lead {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 16px;
+    }
+
+    .lead strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .gift-note {
+      background: rgba(201, 169, 110, 0.06);
+      border-left: 2px solid var(--accent);
+      padding: 12px 16px;
+      margin: 20px 0 26px;
+      font-size: 0.88rem;
+      color: #ddd8cf;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 26px 0;
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 480px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.76rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 13px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #101012;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .satisfaction-prompt {
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    .satisfaction-question {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.4rem;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .choice-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 460px) {
+      .choice-buttons {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: var(--radius);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: var(--surface-elevated);
+    }
+
+    .error-message {
+      color: var(--error);
+      font-size: 0.85rem;
+      margin-top: 12px;
+      text-align: center;
+      display: none;
+    }
+
+    .step {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tips-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin: 18px 0 22px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .tips-box p {
+      color: var(--text);
+      font-weight: 500;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+    }
+
+    .tips-box ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .fine-print {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .signature {
+      margin-top: 22px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+
+    footer {
+      margin-top: 28px;
+      font-size: 0.76rem;
+      color: #6e6b65;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    footer a {
+      color: #8f8a82;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="brand-header">
+      <div class="brand-name">Benjamin J. Young</div>
+      <div class="brand-sub">Fine Art &amp; Narrative Realism</div>
+    </header>
+
+    <main class="card">
+      <!-- STEP 1: Intro, Contact/Shipping Info & Yes/No Satisfaction Prompt -->
+      <section id="step-1" class="step active" aria-labelledby="step-1-title">
+        <span class="eyebrow">A Thank You From the Studio</span>
+        <h1 id="step-1-title">Receive a Free 5×7″ Giclée Print</h1>
+
+        <p class="lead">
+          Thank you so much for collecting my work. As an independent artist, every single order means the world to me—and I’d love to send you a small token of appreciation.
+        </p>
+
+        <div class="gift-note">
+          You’ve been selected to receive a complimentary <strong>5×7″ giclée print of your previous purchase</strong> (no charge, with <strong>free USPS standard mail shipping</strong>) on 200 GSM acid-free matte museum-grade fine art paper. Simply share your details and feedback on your order experience below, and leave a review on Facebook.
+        </div>
+
+        <form id="form-step-1" novalidate>
+          <div class="form-grid">
+            <div class="form-row">
+              <div>
+                <label for="collector-name">Full Name</label>
+                <input type="text" id="collector-name" name="name" placeholder="Jane Doe" required />
+              </div>
+              <div>
+                <label for="collector-email">Email Address</label>
+                <input type="email" id="collector-email" name="email" placeholder="jane@example.com" required />
+              </div>
+            </div>
+
+            <div>
+              <label for="collector-street">Shipping Street Address</label>
+              <input type="text" id="collector-street" name="street" placeholder="123 Main St, Apt 4B" required />
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label for="collector-city">City</label>
+                <input type="text" id="collector-city" name="city" placeholder="Canton" required />
+              </div>
+              <div class="form-row" style="gap: 10px;">
+                <div>
+                  <label for="collector-state">State</label>
+                  <input type="text" id="collector-state" name="state" placeholder="OH" maxlength="2" required />
+                </div>
+                <div>
+                  <label for="collector-zip">ZIP Code</label>
+                  <input type="text" id="collector-zip" name="zip" placeholder="44702" required />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="satisfaction-prompt">
+            <p class="satisfaction-question">
+              Did you have a good experience ordering from me?
+            </p>
+            <div class="choice-buttons">
+              <button type="button" class="btn btn-primary" id="btn-yes">
+                Yes, I was satisfied
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-no">
+                No, it could be better
+              </button>
+            </div>
+            <p class="error-message" id="error-step-1"></p>
+          </div>
+        </form>
+      </section>
+
+      <!-- STEP 2A: Satisfied -> Facebook Review Prompt -->
+      <section id="step-2-yes" class="step" aria-labelledby="step-yes-title">
+        <span class="eyebrow">Thank You</span>
+        <h2 id="step-yes-title">I’m So Glad You Loved It</h2>
+
+        <p class="lead">
+          Hearing that you had a great experience truly makes my day. As a solo artist without a big gallery behind me, honest reviews from collectors like you are the single best way for others to discover and trust my work.
+        </p>
+
+        <div class="tips-box">
+          <p>When leaving your Facebook review, feel free to share:</p>
+          <ul>
+            <li>What you thought of the artwork and print quality in person</li>
+            <li>How the packaging and ordering experience went</li>
+            <li>A quick line on why you’d recommend it to other art lovers</li>
+          </ul>
+        </div>
+
+        <a
+          id="facebook-review-link"
+          href="https://www.facebook.com/artist.benjamin.young/reviews"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          Leave a Review on Facebook →
+        </a>
+
+        <p class="lead" style="margin-top: 20px; font-size: 0.9rem;">
+          Once your review is posted and confirmed, I’ll get your complimentary <strong>5×7″ giclée print</strong> packed up and sent out via USPS standard mail—completely free of charge.
+        </p>
+
+        <p class="signature">— Benjamin J. Young</p>
+      </section>
+
+      <!-- STEP 2B: Not Satisfied -> Private Feedback Textarea -->
+      <section id="step-2-no" class="step" aria-labelledby="step-no-title">
+        <span class="eyebrow">Direct to the Artist</span>
+        <h2 id="step-no-title">I’d Really Value Your Honesty</h2>
+
+        <p class="lead">
+          I’m genuinely sorry your experience wasn’t everything it should have been. I handle my work personally and always want to make things right and improve for future collectors. Could you share a little more detail about what could have been better?
+        </p>
+
+        <form id="form-step-2" novalidate>
+          <div class="form-grid">
+            <div>
+              <label for="improvement-details">What could have been improved?</label>
+              <textarea
+                id="improvement-details"
+                name="improvement_details"
+                placeholder="Please let me know about the print quality, packaging, shipping, or anything else that fell short..."
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" id="btn-submit-feedback">
+              Send Feedback
+            </button>
+            <p class="error-message" id="error-step-2"></p>
+          </div>
+        </form>
+      </section>
+
+      <!-- STEP 3B: Confirmation after Private Feedback (No Facebook link) -->
+      <section id="step-3-no-done" class="step" aria-labelledby="step-no-done-title">
+        <span class="eyebrow">Feedback Received</span>
+        <h2 id="step-no-done-title">Thank You for Letting Me Know</h2>
+
+        <p class="lead">
+          I appreciate you taking the time to share your honest thoughts directly with me—it genuinely helps me do better.
+        </p>
+        <p class="lead">
+          Your complimentary <strong>5×7″ giclée print</strong> will be packed up and on its way to the address you provided via free USPS standard mail.
+        </p>
+
+        <p class="signature">— Benjamin J. Young</p>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 <a href="https://benjaminjyoung.com" target="_blank" rel="noopener noreferrer">Benjamin J. Young</a> &middot; Ben Young Arts, LLC
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION — Replace these 3 placeholders before publishing
+    // =========================================================================
+    const FORMSPREE_FORM_1_URL = "https://formspree.io/f/mpprbgzp";
+    const FORMSPREE_FORM_2_URL = "https://formspree.io/f/mvkrljor";
+    const FACEBOOK_REVIEW_URL  = "https://www.facebook.com/artist.benjamin.young/reviews";
+    // =========================================================================
+
+    document.getElementById("facebook-review-link").href = FACEBOOK_REVIEW_URL;
+
+    const steps = {
+      step1: document.getElementById("step-1"),
+      yes: document.getElementById("step-2-yes"),
+      no: document.getElementById("step-2-no"),
+      noDone: document.getElementById("step-3-no-done")
+    };
+
+    const form1 = document.getElementById("form-step-1");
+    const form2 = document.getElementById("form-step-2");
+    const btnYes = document.getElementById("btn-yes");
+    const btnNo = document.getElementById("btn-no");
+    const btnSubmitFeedback = document.getElementById("btn-submit-feedback");
+    const errorStep1 = document.getElementById("error-step-1");
+    const errorStep2 = document.getElementById("error-step-2");
+
+    let collectorEmail = "";
+    let collectorName = "";
+
+    function showStep(key) {
+      Object.values(steps).forEach(el => el.classList.remove("active"));
+      steps[key].classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showError(el, msg) {
+      el.textContent = msg;
+      el.style.display = "block";
+    }
+
+    function clearError(el) {
+      el.textContent = "";
+      el.style.display = "none";
+    }
+
+    async function handleSatisfactionChoice(rating) {
+      clearError(errorStep1);
+
+      if (!form1.reportValidity()) {
+        return;
+      }
+
+      const name = document.getElementById("collector-name").value.trim();
+      const email = document.getElementById("collector-email").value.trim();
+      const street = document.getElementById("collector-street").value.trim();
+      const city = document.getElementById("collector-city").value.trim();
+      const state = document.getElementById("collector-state").value.trim().toUpperCase();
+      const zip = document.getElementById("collector-zip").value.trim();
+
+      collectorName = name;
+      collectorEmail = email;
+
+      btnYes.disabled = true;
+      btnNo.disabled = true;
+
+      const payload = {
+        form_type: "collector_satisfaction_initial",
+        name,
+        email,
+        shipping_address: `${street}, ${city}, ${state} ${zip}`,
+        street,
+        city,
+        state,
+        zip,
+        satisfied: rating
+      };
+
+      try {
+        const res = await fetch(FORMSPREE_FORM_1_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          throw new Error("Form submission failed");
+        }
+
+        if (rating === "Yes") {
+          showStep("yes");
+        } else {
+          showStep("no");
+        }
+      } catch (err) {
+        showError(errorStep1, "Something went wrong sending your details. Please check your connection and try again.");
+        btnYes.disabled = false;
+        btnNo.disabled = false;
+      }
+    }
+
+    btnYes.addEventListener("click", () => handleSatisfactionChoice("Yes"));
+    btnNo.addEventListener("click", () => handleSatisfactionChoice("No"));
+
+    form2.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearError(errorStep2);
+
+      const details = document.getElementById("improvement-details").value.trim();
+      if (!details) {
+        showError(errorStep2, "Please share a few words about what could have been improved.");
+        return;
+      }
+
+      btnSubmitFeedback.disabled = true;
+      btnSubmitFeedback.textContent = "Sending...";
+
+      const payload = {
+        form_type: "collector_improvement_feedback",
+        name: collectorName,
+        email: collectorEmail,
+        improvement_details: details
+      };
+
+      try {
+        const res = await fetch(FORMSPREE_FORM_2_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          throw new Error("Feedback submission failed");
+        }
+
+        showStep("noDone");
+      } catch (err) {
+        showError(errorStep2, "Something went wrong sending your feedback. Please try again.");
+        btnSubmitFeedback.disabled = false;
+        btnSubmitFeedback.textContent = "Send Feedback";
+      }
+    });
+  </script>
+</body>
+</html>
