@@ -1079,18 +1079,14 @@
           <div class="hero-callout-fallback" style="display:none;"><em>One Last Walk With Izzy</em><br /><span
               style="font-size:0.75rem; opacity:0.75;">Preview Image</span></div>
         </div>
-        <span class="tag">Retiring Jan 1, 2026</span>
+        <span class="tag">Prints Sold Out</span>
         <h3>Plate X: <em>One Last Walk With Izzy</em></h3>
         <p>
-          The closing chapter of the ten-work retrospective. Original is sold; archival pigment ink prints on
-          museum-grade matte paper will be permanently retired at midnight on December 31, 2026.
+          The closing chapter of the ten-work retrospective. Original is sold, along with Giclée Prints are sold out. A limited amount of Canvas reproductions remain available for collectors seeking a larger-scale, gallery-ready presentation.
         </p>
         <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
-          <a href="https://shop.benjaminjyoung.com/products/one-last-walk-with-izzy-giclee-limited-reproduction"
-            target="_blank" class="btn btn-primary btn-sm" data-track="shop_click"
-            data-source="hero_izzy_callout">Shop Giclée Print</a>
           <a href="https://shop.benjaminjyoung.com/products/one-last-walk-with-izzy-canvas-reproduction"
-            target="_blank" class="btn btn-secondary btn-sm" data-track="shop_click"
+            target="_blank" class="btn btn-primary btn-sm" data-track="shop_click"
             data-source="hero_izzy_callout">Shop Canvas Print</a>
         </div>
       </aside>
@@ -1344,8 +1340,7 @@
                 <option value="VII. Defeat (Prints Only)">VII. Defeat (Prints Only)</option>
                 <option value="VIII. Coming Home (Prints Only)">VIII. Coming Home (Prints Only)</option>
                 <option value="IX. Okay Now (Prints Only)">IX. Okay Now (Prints Only)</option>
-                <option value="X. One Last Walk With Izzy (Retiring Jan 1, 2026)">X. One Last Walk With Izzy (Retiring
-                  Jan 1, 2026)</option>
+                <option value="X. One Last Walk With Izzy (Canvas Prints Only)">X. One Last Walk With Izzy (Canvas Prints Only)</option>
                 <option value="XI. The Artist's Assistant (Prints Only)">XI. The Artist's Assistant (Prints Only)</option>
                 <option value="XII. Fruitcake Delivery (Prints Only)">XII. Fruitcake Delivery (Prints Only)</option>
               </select>
@@ -1413,7 +1408,7 @@
       { id: "VII. Defeat (Prints Only)", num: "Plate VII", title: "Defeat", status: "Original Sold • Prints Only", badgeClass: "", originalAvailable: false, img: "/images/defeat.jpg", hook: "An unflinching look at exhaustion—stripping away ornament to honor the weight of starting over.", url: "/story/defeat" },
       { id: "VIII. Coming Home (Prints Only)", num: "Plate VIII", title: "Coming Home", status: "Original Sold • Prints Only", badgeClass: "", originalAvailable: false, img: "/images/coming-home.jpg", hook: "Warmth returning at the edge of shadow, marking the slow turn from survival to living.", url: "/story/coming-home", horizontal: true },
       { id: "IX. Okay Now (Prints Only)", num: "Plate IX", title: "Okay Now", status: "Original Sold • Prints Only", badgeClass: "", originalAvailable: false, img: "/images/okay-now.jpg", hook: "Quiet acceptance rendered with light drybrush layering and open paper highlights.", url: "/story/okay-now" },
-      { id: "X. One Last Walk With Izzy (Retiring Jan 1, 2026)", num: "Plate X", title: "One Last Walk With Izzy", status: "Sold • Retiring Jan 1", badgeClass: "retiring", originalAvailable: false, img: "/images/one-last-walk-with-izzy.jpg", hook: "The closing chapter of the retrospective. Limited-edition archival prints retire permanently on January 1, 2026.", url: "/story/one-last-walk-with-izzy", horizontal: true },
+      { id: "X. One Last Walk With Izzy (Canvas Prints Only)", num: "Plate X", title: "One Last Walk With Izzy", status: "Original &amp; Giclée Prints Sold Out", badgeClass: "retiring", originalAvailable: false, img: "/images/one-last-walk-with-izzy.jpg", hook: "The closing chapter of the retrospective. Limited-edition archival prints retire permanently on January 1, 2026.", url: "/story/one-last-walk-with-izzy", horizontal: true },
       { id: "XI. The Artist's Assistant (Prints Only)", num: "Plate XI", title: "The Artist's Assistant", status: "Original Sold • Prints Only", badgeClass: "", originalAvailable: false, img: "/images/the-artists-assistant.jpg", hook: "A contemplative studio study of the companion, creative routine, and quiet presence that sustain the artist's work.", url: "/story/the-artists-assistant"},
       { id: "XII. Fruitcake Delivery (Prints Only)", num: "Plate XII", title: "Fruitcake Delivery", status: "Original Sold • Prints Only", badgeClass: "", originalAvailable: false, img: "/images/fruitcake-delivery.jpg", hook: "A vivid narrative moment where humor, ritual, and human connection bring warmth to the final chapter.", url: "/story/fruitcake-delivery", horizontal: true  }
     ];
@@ -1441,7 +1436,7 @@
           <h3 class="plate-title">${p.title}</h3>
           <p class="plate-hook">${p.hook}</p>
           <div class="plate-actions">
-            <a href="${p.url}#acquire" target="_blank" class="btn btn-primary btn-sm" data-track="shop_click" data-source="plate_card">${p.originalAvailable ? "Acquire Original" : "Acquire Giclée Print"}</a>
+            <a href="${p.url}#acquire" target="_blank" class="btn btn-primary btn-sm" data-track="shop_click" data-source="plate_card">${p.originalAvailable ? "Acquire Original" : p.title === "One Last Walk With Izzy" ? "Acquire Canvas Print" : "Acquire Giclée Print"}</a>
             <a href="${p.url}" target="_blank" class="btn btn-outline btn-sm" data-prefill-work="${p.id}" data-track="more_click" data-prefill-type="Read More About This Painting">Learn More</a>
           </div>
         </div>
