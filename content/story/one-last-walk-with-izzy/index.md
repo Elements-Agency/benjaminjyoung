@@ -15,10 +15,10 @@ products:
     - id: original
       shopify_id: 10317143933060
       sold: true
-    - id: giclee
-      shopify_id: 10328414486660
     - id: canvas
       shopify_id: 10330999914628
+    - id: giclee
+      shopify_id: 10328414486660
     - id: postcards
       shopify_id: 15508894941316
     - id: postcard
