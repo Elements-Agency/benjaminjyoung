@@ -9,7 +9,7 @@ images: ['painting.jpg']
 
 acquire: Bring Izzy's Story Into Your Home — View Limited Edition Prints
 buy: While the original watercolor of 'One Last Walk With Izzy' has found its permanent home, a select number of limited-edition archival reproductions are available. This piece continues to deeply connect with collectors—bring Izzy’s story, and the reminder of unwavering loyalty, into your own space.
-
+buybold: Giclée Prints are sold out. Only a limited amount of canvas prints are available and running out quickly!
 products:
     - id: original
       shopify_id: 10317143933060
